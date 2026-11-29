@@ -21,6 +21,8 @@ npm run dev
 
 Node 22 or later is required.
 
+A committed `package-lock.json` is recommended for reproducible dependency installs before any production release. Generate one with `npm install --package-lock-only` on a Node 22+ environment matching the engines field.
+
 ## Safety boundaries
 
 - Do not enter real private information into the demo.
