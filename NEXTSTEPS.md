@@ -13,6 +13,7 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 - CI secret-scan step quoting fixed; verify latest run after these commits.
 - **PR #4 review (2026-11-28):** non-draft but `mergeable_state=dirty`. August head validated green at the time; base has since diverged (current flat app.js + ui.js vs Vite src/ in PR). Useful carry-overs: state normalisation/escaping/tests, staticwebapp.config.json security headers + SPA fallback, explicit Node 24 CI verification. Comment posted with ordered next steps (rebase/port, lockfile, re-CI). Architecture decision still required before merge.
 - **2026-11-28:** Demo react action added to message actions in app.js (commit a3f4d63). Toggles 👍 reaction locally. Retry and forward added in same session.
+- **2026-11-30 send/retry/forward fix (Sitewright):** new messages are `sending` for the 550ms window with no Retry button, then `delivered` (each timer tracks its own message id). Retry shows only for stalled `sent`/`failed` messages; a `sending` message left by a reload becomes `sent`. Forward copies the text once (no "Fwd:" prefix or repeated quote), labels it "↪ Forwarded", and re-renders so the target chat's preview updates. Covered by tests/message-flow.test.mjs.
 - **2026-11-28 a11y slice:** aria-current on active conversation rows, descriptive aria-labels on chats and messages, improved focus-visible outlines for rows and action buttons, datetime attributes on times. Contrast testing and full keyboard-path verification still open.
 
 ## Ordered execution queue
