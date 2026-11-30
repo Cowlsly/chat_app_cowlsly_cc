@@ -1,0 +1,6 @@
+/* Loaded right after styles.css. Kept in its own file so palette PR #6 (which rewrites styles.css) does not conflict. */
+/* The hidden attribute must win over component display rules such as .reply-banner{display:flex} and .message-search-bar{display:flex}. */
+[hidden]{display:none!important}
+/* "Forwarded" label at the top of a forwarded message bubble. Uses theme tokens so it follows the palette. */
+.message .forwarded-label{display:flex;align-items:center;gap:.3rem;margin:0 0 .3rem;color:var(--muted);font-size:.74rem;font-style:italic;letter-spacing:.01em;line-height:1.2}
+.message .forwarded-label .fwd-icon{font-style:normal;color:var(--accent)}
