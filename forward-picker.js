@@ -87,6 +87,7 @@ export function openForwardPicker({ chats, currentId, text = '', onPick, onClose
       b.appendChild(main);
       b.addEventListener('click', () => pick(chat));
       b.addEventListener('keydown', (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
         const on = enabled();
         const next = moveIndex(on.indexOf(b), on.length, e.key);
         if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) { e.preventDefault(); (next < 0 ? search : on[next]).focus(); }
@@ -106,6 +107,7 @@ export function openForwardPicker({ chats, currentId, text = '', onPick, onClose
 
   search.addEventListener('input', renderTargets);
   search.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'ArrowDown' && enabled().length) { e.preventDefault(); enabled()[0].focus(); }
     if (e.key === 'Enter') { e.preventDefault(); const first = enabled()[0]; if (first) first.click(); }
   });
