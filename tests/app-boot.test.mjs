@@ -30,7 +30,7 @@ class El {
 }
 
 function boot(stored) {
-  const src = readFileSync(APP, 'utf8').replace(/^import [^\n]*\n/, '');
+  const src = readFileSync(APP, 'utf8').replace(/^import [^\n]*\n/gm, '');
   const els = new Map();
   const get = (sel) => { if (!els.has(sel)) els.set(sel, new El(sel)); return els.get(sel); };
   const storage = new Map(stored ? [['cowlsly-chat-demo-v1', JSON.stringify(stored)]] : []);
@@ -39,7 +39,7 @@ function boot(stored) {
     localStorage: { getItem: (k) => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v) },
     navigator: {}, crypto: { randomUUID: () => 'id-' + Math.random() }, structuredClone, setTimeout: () => 0, clearTimeout() {},
     requestAnimationFrame: () => 0, Date, JSON, String, Math,
-    showToast() {}, setLoading() {}, preventDuplicate: (_el, fn) => fn(), openDialog() {}, closeDialog() {},
+    showToast() {}, setLoading() {}, preventDuplicate: (_el, fn) => fn(), openDialog() {}, closeDialog() {}, openForwardPicker() {},
   });
   vm.runInContext(src, ctx, { filename: 'app.js' });
   return get;
