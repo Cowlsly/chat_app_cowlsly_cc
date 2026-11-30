@@ -21,12 +21,12 @@ class El {
   focus() {} close() {} showModal() {} requestSubmit() {}
 }
 
-function boot(stored) {
-  const src = readFileSync(APP, 'utf8').replace(/^import [^\n]*\n/, '');
+function boot(stored, { autoPick = true } = {}) {
+  const src = readFileSync(APP, 'utf8').replace(/^import [^\n]*\n/gm, '');
   const els = new Map();
   const $ = (sel) => { if (!els.has(sel)) els.set(sel, new El(sel)); return els.get(sel); };
   const storage = new Map(stored ? [['cowlsly-chat-demo-v1', JSON.stringify(stored)]] : []);
-  let now = 0; let timers = []; let n = 0; const toasts = [];
+  let now = 0; let timers = []; let n = 0; const toasts = []; const pickers = [];
   const ctx = vm.createContext({
     document: { querySelector: $, createElement: () => new El(), body: new El('body'), getElementById: (id) => $('#' + id) },
     localStorage: { getItem: (k) => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v) },
@@ -34,12 +34,14 @@ function boot(stored) {
     setTimeout: (fn, ms = 0) => { timers.push({ fn, at: now + ms }); return timers.length; }, clearTimeout() {},
     requestAnimationFrame: () => 0, Date, JSON, String, Math,
     showToast: (t) => toasts.push(t), setLoading() {}, preventDuplicate: (_el, fn) => fn(), openDialog() {}, closeDialog() {},
+    // The forward picker (forward-picker.js) is stubbed: autoPick chooses the first offered chat, otherwise the test picks.
+    openForwardPicker: (o) => { pickers.push(o); if (autoPick) o.onPick(o.chats.find((c) => c.id !== o.currentId)); },
   });
   vm.runInContext(src, ctx, { filename: 'app.js' });
   const advance = (ms) => { now += ms; const due = timers.filter((t) => t.at <= now); timers = timers.filter((t) => t.at > now); due.forEach((t) => t.fn()); };
   const state = () => vm.runInContext('state', ctx);
   const send = (text) => { $('#message-input').value = text; $('#composer').listeners.submit.forEach((f) => f({ preventDefault() {}, target: new El() })); };
-  return { $, ctx, state, advance, send, toasts, storage };
+  return { $, ctx, state, advance, send, toasts, storage, pickers };
 }
 
 const lastOf = (st, id) => st.chats.find((c) => c.id === id).messages.at(-1);
@@ -114,4 +116,45 @@ test('old stored forwards ("Fwd: x" quoting x) are shown once', () => {
   assert.equal(m.text, 'hello');
   assert.equal(m.replyText, '');
   assert.doesNotMatch(app.$('#messages').outerHTML, /Fwd:|class="quoted"/);
+});
+
+const three = () => ({ active: 'a', chats: ['a', 'b', 'c'].map((id) => ({ id, name: id.toUpperCase() + ' chat', type: 'person', status: 'Demo', muted: false, blocked: false,
+  messages: id === 'a' ? [{ id: 'x', mine: false, text: 'pass this on', at: 0, state: 'read' }] : [] })) });
+
+test('forward opens the picker for this message instead of sending to the first other chat', () => {
+  const app = boot(three(), { autoPick: false });
+  app.ctx.messageAction(lastOf(app.state(), 'a'), 'forward');
+  assert.equal(app.pickers.length, 1, 'the picker opens');
+  const p = app.pickers[0];
+  assert.equal(p.currentId, 'a');
+  assert.equal(p.text, 'pass this on');
+  assert.equal(typeof p.onPick, 'function');
+  assert.equal(typeof p.returnFocus, 'function');
+  for (const id of ['b', 'c']) assert.equal(app.state().chats.find((c) => c.id === id).messages.length, 0, 'nothing is sent until a chat is picked');
+});
+
+test('the chat picked in the picker receives the forward (not just the first other chat)', () => {
+  const app = boot(three(), { autoPick: false });
+  app.ctx.messageAction(lastOf(app.state(), 'a'), 'forward');
+  app.pickers[0].onPick(app.state().chats.find((c) => c.id === 'c'));
+  const st = app.state();
+  assert.equal(st.chats.find((c) => c.id === 'b').messages.length, 0);
+  const fwd = lastOf(st, 'c');
+  assert.equal(fwd.text, 'pass this on');
+  assert.equal(fwd.forwarded, true);
+  assert.equal(fwd.state, 'sending');
+  assert.equal(app.toasts.at(-1), 'Forwarded to C chat');
+  app.advance(550);
+  assert.equal(fwd.state, 'delivered');
+});
+
+test('cancelling the picker forwards nothing, and a blocked chat cannot receive a forward', () => {
+  const st0 = three(); st0.chats[2].blocked = true;
+  const app = boot(st0, { autoPick: false });
+  app.ctx.messageAction(lastOf(app.state(), 'a'), 'forward');
+  app.pickers[0].onClose?.('cancel');
+  assert.equal(app.state().chats.find((c) => c.id === 'b').messages.length, 0);
+  app.pickers[0].onPick(app.state().chats.find((c) => c.id === 'c'));
+  assert.equal(app.state().chats.find((c) => c.id === 'c').messages.length, 0, 'blocked chat stays empty');
+  assert.doesNotMatch(app.toasts.join('|'), /Forwarded to C chat/);
 });

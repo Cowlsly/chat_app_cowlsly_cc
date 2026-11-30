@@ -1,0 +1,20 @@
+/* Forward-target picker. Uses the existing tokens; --ok is the Cowlsly Labs emerald. */
+.forward-dialog{width:min(94vw,440px);max-height:min(86dvh,640px)}
+.forward-card{display:flex;flex-direction:column;min-width:0;width:100%;max-height:min(86dvh,640px)}
+.forward-card h2{margin:0 0 .4rem;font-size:1.15rem}
+.forward-preview{margin:0;padding:.55rem .75rem;border-left:3px solid var(--ok);border-radius:8px;background:rgba(142,230,176,.08);color:var(--muted);font-size:.9rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.dialog-card .forward-search{margin:.75rem 0 .5rem}
+.dialog-card .forward-search input{min-height:44px}
+.forward-list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0;display:grid;gap:.35rem}
+.forward-target{width:100%;min-height:56px;display:grid;grid-template-columns:44px 1fr;align-items:center;gap:.75rem;padding:.5rem .65rem;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);text-align:left;cursor:pointer;transition:.15s border-color,.15s background}
+.forward-target:hover{border-color:var(--ok);background:rgba(142,230,176,.08)}
+.forward-target:focus-visible{outline:3px solid var(--ok);outline-offset:2px;border-color:var(--ok);background:rgba(142,230,176,.12)}
+.forward-target:disabled{opacity:.55;cursor:not-allowed}
+.forward-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#10243a;color:var(--ok);font-weight:800;box-shadow:0 0 0 1px rgba(142,230,176,.35)}
+.forward-main{min-width:0;display:flex;flex-direction:column}
+.forward-main strong,.forward-main small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forward-main small{color:var(--muted);font-size:.8rem;margin-top:.1rem}
+.forward-empty{color:var(--muted);text-align:center;padding:1rem .5rem}
+.forward-card .dialog-actions{margin-top:.75rem}
+.forward-cancel{min-height:44px;min-width:44px}
+.reduced-motion .forward-target{transition:none}
