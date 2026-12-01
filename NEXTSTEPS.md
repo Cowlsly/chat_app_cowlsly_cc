@@ -41,4 +41,4 @@ Repository README, existing planning documents, open PR metadata, branch inspect
 
 **2026-12-01 09:08 AWST (Sitewright):** On touch/coarse pointers and widths up to 720px, .message-actions now shows as an in-bubble row (no longer hover/focus-only) with 44×44 buttons. This is in message-states.css, so styles.css and #6 are untouched. tests/message-actions-touch.test.mjs adds 3 tests.
 
-**2026-12-01 08:10 AWST (Sitewright):** Added favicon.svg (emerald crystal on the #07111f app background), linked from index.html and copied by the build, so the favicon 404 is gone. tests/favicon.test.mjs (3 tests).
+**2026-12-01 15:25 AWST (Sitewright hourly):** Added favicon.svg (emerald crystal on the #07111f app background), linked from index.html and copied by the build, so the favicon 404 is gone. tests/favicon.test.mjs (3 tests). Rebased cleanly from PR #15.
