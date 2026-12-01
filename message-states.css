@@ -4,3 +4,10 @@
 /* "Forwarded" label at the top of a forwarded message bubble. Uses theme tokens so it follows the palette. */
 .message .forwarded-label{display:flex;align-items:center;gap:.3rem;margin:0 0 .3rem;color:var(--muted);font-size:.74rem;font-style:italic;letter-spacing:.01em;line-height:1.2}
 .message .forwarded-label .fwd-icon{font-style:normal;color:var(--accent)}
+
+/* Touch and phone widths have no hover, so the per-message actions were only reachable after
+   focusing the bubble, and each button was about 24px. Show them as an in-bubble row of 44px targets. */
+@media (hover:none),(pointer:coarse),(max-width:720px){
+  .message .message-actions{display:flex;flex-wrap:wrap;position:static;gap:.25rem;margin-top:.45rem;padding:0;background:transparent;border:0;border-top:1px solid var(--line);padding-top:.35rem;border-radius:0}
+  .message .message-actions button{min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:12px;font-size:1.05rem}
+}
