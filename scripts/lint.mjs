@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
-const required=['index.html','styles.css','app.js','ui.js','forward-picker.js','forward-picker.css','message-states.css'];
+const required=['index.html','styles.css','app.js','ui.js','forward-picker.js','forward-picker.css','message-states.css','favicon.svg'];
 for(const file of required){const text=await readFile(file,'utf8');if(!text.trim())throw new Error(`${file} is empty`);}
 const html=await readFile('index.html','utf8');
 for(const marker of ['<main','id="composer"','aria-label','app.js','styles.css']) if(!html.includes(marker)) throw new Error(`Missing required marker: ${marker}`);

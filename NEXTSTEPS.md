@@ -38,3 +38,5 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 
 ## Sources
 Repository README, existing planning documents, open PR metadata, branch inspection of `feat/reusable-ui-components@d4cf8254` performed 2026-11-25, CI fix on 2026-11-26, and integration commits on 2026-11-27. PR #4 review comment added 2026-11-28. Demo react + retry + forward added 2026-11-28. A11y focus/labels advances on root 2026-11-28. No live infrastructure verification or deployment performed.
+
+**2026-12-01 08:10 AWST (Sitewright):** Added favicon.svg (emerald crystal on the #07111f app background), linked from index.html and copied by the build, so the favicon 404 is gone. tests/favicon.test.mjs (3 tests).
