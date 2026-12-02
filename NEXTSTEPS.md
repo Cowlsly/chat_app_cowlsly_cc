@@ -1,17 +1,18 @@
 # Cowlsly.cc Messenger: next steps
 
-Updated 2026-11-28 (AWST). Canonical default branch: `root`. This is the runnable queue, not a release certification.
+Updated 2026-12-02 (AWST). Canonical default branch: `root`. This is the runnable queue, not a release certification.
 
 ## Baseline and dependencies
 README describes functional local demo. Open PRs #4–#7 observed. Existing ROADMAP says main, but GitHub default is root; use root. CI on root was failing due to secret-scan shell quoting; fixed in commit 001e586.
 
-## Inspection evidence (2026-11-25 / 2026-11-26 / 2026-11-27 / 2026-11-28)
+## Inspection evidence (2026-11-25 / 2026-11-26 / 2026-11-27 / 2026-11-28 / 2026-12-02)
 - Branch `feat/reusable-ui-components` exists at SHA `d4cf8254f8bf4ff4702e5eb4b9cb4b30056b8751`.
 - `ui.js` helpers integrated into root on 2026-11-27: commits c811370 and d433691. `app.js` now imports showToast, preventDuplicate, openDialog, closeDialog. preventDuplicate wired on composer submit.
 - styles.css interaction states partially advanced: stronger focus-visible and .loading class added 2026-11-28 (commits 40712ec, 98296ce).
 - Related open PRs remain #4 (consolidated preview), #5 (docs audit), #6 (palette), #7 (naming).
 - CI secret-scan step quoting fixed; verify latest run after these commits.
 - **PR #4 review (2026-11-28):** non-draft but `mergeable_state=dirty`. August head validated green at the time; base has since diverged (current flat app.js + ui.js vs Vite src/ in PR). Useful carry-overs: state normalisation/escaping/tests, staticwebapp.config.json security headers + SPA fallback, explicit Node 24 CI verification. Comment posted with ordered next steps (rebase/port, lockfile, re-CI). Architecture decision still required before merge.
+- **2026-12-02:** Selectively ported `staticwebapp.config.json` (SPA fallback + security headers) from PR #4 into root flat structure. Updated `scripts/build.mjs` to copy it into `dist/` and documented in README. Advances queue item 06 without full architecture migration. Commits 036d5fc, 791c19b, 7a6d767.
 - **2026-11-28:** Demo react action added to message actions in app.js (commit a3f4d63). Toggles 👍 reaction locally. Retry and forward added in same session.
 - **2026-11-30 send/retry/forward fix (Sitewright):** new messages are `sending` for the 550ms window with no Retry button, then `delivered` (each timer tracks its own message id). Retry shows only for stalled `sent`/`failed` messages; a `sending` message left by a reload becomes `sent`. Forward copies the text once (no "Fwd:" prefix or repeated quote), labels it "↪ Forwarded", and re-renders so the target chat's preview updates. Covered by tests/message-flow.test.mjs.
 - **2026-12-01 forward-target picker (Sitewright):** Forward (→) now opens a picker (forward-picker.js + forward-picker.css, loaded by app.js so index.html/styles.css stay untouched for #4/#6) instead of always sending to the first other chat. It is a modal with a search box (focused on open), a live count, 44px+ chat buttons (arrow/Home/End keys, Enter in search picks the first match), blocked chats shown disabled, an empty state, and Escape/Cancel/backdrop to cancel. Focus returns to the message's Forward button, and renderMessages now keeps focus on the same message action when a delivery re-renders the list. Covered by tests/forward-picker.test.mjs and new cases in tests/message-flow.test.mjs.
@@ -26,7 +27,7 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 | 03 | P1 | Connect pinned canonical cog/assets and sound preferences; add off-screen pause and reduced-motion fallbacks. | Mute/volume and motion tests, no forced audio. |
 | 04 | P1 | Design backend/session, contact privacy and encrypted-message threat model before real messaging. | Cross-user isolation and protocol review; no encryption claims until proven. |
 | 05 | P2 | Reconcile palette PR #6 and naming PR #7 with integrated UI. | Colour inventory and asset references verified. |
-| 06 | P0 | Resolve PR #4 architecture: rebase or selectively port Vite state/tests + staticwebapp config into current root flat structure (or migrate). | Updated head green on CI; no conflicts; demo still persists locally; security headers present. |
+| 06 | P0 | PARTIAL: Resolve PR #4 architecture: selectively ported staticwebapp config + headers into current root. Remaining: full rebase/port of state normalisation/tests or architecture decision. | Security headers present in dist/; demo still persists locally; CI green on updated head. |
 
 
 ## Execution and evidence rules
@@ -38,6 +39,8 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 
 ## Sources
 Repository README, existing planning documents, open PR metadata, branch inspection of `feat/reusable-ui-components@d4cf8254` performed 2026-11-25, CI fix on 2026-11-26, and integration commits on 2026-11-27. PR #4 review comment added 2026-11-28. Demo react + retry + forward added 2026-11-28. A11y focus/labels advances on root 2026-11-28. No live infrastructure verification or deployment performed.
+
+**2026-12-02 (hourly session):** Ported staticwebapp.config.json from PR #4 into root, updated build to include it in dist/, and documented. Advances P0 reconciliation without forcing architecture change.
 
 **2026-12-01 09:08 AWST (Sitewright):** On touch/coarse pointers and widths up to 720px, .message-actions now shows as an in-bubble row (no longer hover/focus-only) with 44×44 buttons. This is in message-states.css, so styles.css and #6 are untouched. tests/message-actions-touch.test.mjs adds 3 tests.
 
