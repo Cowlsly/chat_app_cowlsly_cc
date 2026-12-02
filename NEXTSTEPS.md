@@ -40,3 +40,5 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 Repository README, existing planning documents, open PR metadata, branch inspection of `feat/reusable-ui-components@d4cf8254` performed 2026-11-25, CI fix on 2026-11-26, and integration commits on 2026-11-27. PR #4 review comment added 2026-11-28. Demo react + retry + forward added 2026-11-28. A11y focus/labels advances on root 2026-11-28. No live infrastructure verification or deployment performed.
 
 **2026-12-01 09:08 AWST (Sitewright):** On touch/coarse pointers and widths up to 720px, .message-actions now shows as an in-bubble row (no longer hover/focus-only) with 44×44 buttons. This is in message-states.css, so styles.css and #6 are untouched. tests/message-actions-touch.test.mjs adds 3 tests.
+
+**2026-12-02 (hourly agent):** Reapplied favicon.svg emerald crystal fix on current root to resolve merge conflicts from PR #15. Linked in index.html, added to build/lint, with tests/favicon.test.mjs.
