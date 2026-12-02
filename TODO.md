@@ -15,7 +15,7 @@ This is the active engineering queue. Copilot should complete one coherent, test
 
 - [x] Import or reference the canonical Cowlsly interaction, sound, and moving-cog standard.
 - [x] Build reusable button, icon-button, switch, tab, chip, menu, modal, toast, and input components. (Partial complete: ui.js helpers for toast/loading/preventDuplicate/openDialog/closeDialog integrated into root 2026-11-27; CSS states to verify.)
-- [ ] Implement real idle, focus, pressed, selected, loading, success, warning, error, permission-required, offline, and disabled states as applicable. (Partial: stronger focus-visible outlines and .loading class added 2026-11-28.)
+- [~] Implement real idle, focus, pressed, selected, loading, success, warning, error, permission-required, offline, and disabled states as applicable. (Partial: stronger focus-visible outlines and .loading class added 2026-11-28. 2026-12-02: added .success/.warning/.error/.disabled/.pressed classes and :active scale in styles.css on sitewright branch.)
 - [ ] Ensure no visible active control does nothing.
 - [x] Add duplicate-send prevention and clean rollback when actions fail. (preventDuplicate wired on composer submit.)
 - [ ] Add optional UI-sound settings with separate mute/volume controls.
@@ -83,6 +83,6 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - Never commit secrets, private messages, personal data, or credentials.
 - Do not mark a feature complete when only its visual shell exists.
 
-## Current execution handoff (2026-11-28)
+## Current execution handoff (2026-12-02)
 
-Integrated `ui.js` helpers into root (commits c811370, d433691). preventDuplicate active on send. Demo react toggle (👍) added in app.js (a3f4d63). Retry and forward demo actions added. Accessibility advances: stronger focus-visible styles, aria-current on active chats, descriptive aria-labels on conversation rows and messages (commits 40712ec, 98296ce). Read [NEXTSTEPS.md](NEXTSTEPS.md) for the ordered queue. Next: remaining interaction CSS states, contrast verification, and full keyboard path testing. GitHub default branch is root. Existing milestones retained; reconcile with CI before claiming further completion.
+Commented on open PR #4 with concrete rebase steps to resolve conflicts against current root. Added interaction state CSS classes (.success, .warning, .error, .disabled, .pressed + :active) advancing the partial states item. GitHub default branch is root. Existing milestones retained; reconcile with CI and open PRs before claiming further completion.
