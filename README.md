@@ -26,6 +26,7 @@ Current demo capabilities:
 - keyboard send with Enter and multiline Shift+Enter
 - accessible labels, focus states, skip link, and live status regions
 - deterministic static build output in `dist/`
+- Azure Static Web Apps config (`staticwebapp.config.json`) with SPA fallback and baseline security headers (CSP, Referrer-Policy, X-Frame-Options, Permissions-Policy)
 
 This is still a **demo shell**, not a production messaging service. It has no real account backend, network message delivery, attachment upload, encryption claim, calling, payment flow, or privileged automation.
 
@@ -39,6 +40,10 @@ npm run build
 ```
 
 Open `index.html` directly for the local demo, or serve the generated `dist/` directory with any static web server.
+
+## Deployment notes
+
+`staticwebapp.config.json` is copied into `dist/` for Azure Static Web Apps. It supplies SPA navigation fallback and baseline security headers. DNS, TLS, and final hosting verification remain manual.
 
 ## Safety boundaries
 
