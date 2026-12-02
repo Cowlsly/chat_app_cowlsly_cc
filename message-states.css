@@ -4,3 +4,90 @@
 /* "Forwarded" label at the top of a forwarded message bubble. Uses theme tokens so it follows the palette. */
 .message .forwarded-label{display:flex;align-items:center;gap:.3rem;margin:0 0 .3rem;color:var(--muted);font-size:.74rem;font-style:italic;letter-spacing:.01em;line-height:1.2}
 .message .forwarded-label .fwd-icon{font-style:normal;color:var(--accent)}
+
+/* Touch and phone widths have no hover, so the per-message actions were only reachable after
+   focusing the bubble, and each button was about 24px. Show them as an in-bubble row of 44px targets. */
+@media (hover:none),(pointer:coarse),(max-width:720px){
+  .message .message-actions{display:flex;flex-wrap:wrap;position:static;gap:.25rem;margin-top:.45rem;padding:0;background:transparent;border:0;border-top:1px solid var(--line);padding-top:.35rem;border-radius:0}
+  .message .message-actions button{min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:12px;font-size:1.05rem}
+}
+
+/* ============================================================
+   Interaction control states (P0)
+   Applies to buttons, chips, menu items, tabs, switches, inputs.
+   States: idle (default), pressed, selected, loading, success,
+   warning, error, permission-required, offline, disabled.
+   ============================================================ */
+
+/* Base control tokens (used by all state variants) */
+.control{position:relative;transition:background .15s,border-color .15s,color .15s,transform .05s}
+
+/* Idle / default — no extra class, uses control base styles */
+
+/* Pressed — active feedback while the control is being activated */
+.control:active{transform:scale(.97)}
+.control.pressed{background:rgba(85,216,255,.12);border-color:var(--accent);transform:scale(.975)}
+
+/* Selected — toggled on / active choice */
+.control.selected{background:var(--accent);color:#001a2e;border-color:var(--accent)}
+.control.selected .control-check{display:inline-block}
+
+/* Loading — async operation in progress */
+.control.loading{opacity:.7;pointer-events:none;position:relative}
+.control.loading::after{content:"";position:absolute;inset:50%;width:16px;height:16px;margin:-8px;border:2px solid var(--accent);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}}
+
+/* Success — completed action */
+.control.success{background:var(--ok);color:#002412;border-color:var(--ok)}
+.control.success::after{content:"✔";position:absolute;right:8px;color:#002412;font-weight:700}
+
+/* Warning — attention needed, action may proceed with caution */
+.control.warning{background:rgba(217,168,255,.18);color:var(--text);border-color:var(--accent2)}
+.control.warning::after{content:"⚠";position:absolute;right:8px;color:var(--accent2);font-weight:700}
+
+/* Error — action failed, cannot proceed */
+.control.error{background:rgba(255,123,141,.18);color:var(--text);border-color:var(--danger)}
+.control.error::after{content:"✖";position:absolute;right:8px;color:var(--danger);font-weight:700}
+
+/* Permission-required — action needs user approval or elevated rights */
+.control.permission-required{background:rgba(217,168,255,.12);color:var(--text);border-color:var(--accent2);border-style:dashed}
+.control.permission-required::after{content:"🔒";position:absolute;right:8px;color:var(--accent2)}
+
+/* Offline — no connectivity, action queued or unavailable */
+.control.offline{background:rgba(155,176,200,.12);color:var(--muted);border-color:var(--muted);pointer-events:none;opacity:.85}
+.control.offline::after{content:"◌";position:absolute;right:8px;color:var(--muted);font-weight:700}
+
+/* Disabled — control cannot be interacted with */
+.control.disabled{background:rgba(155,176,200,.08);color:rgba(237,246,255,.35);border-color:rgba(39,64,94,.4);cursor:not-allowed;pointer-events:none;opacity:.6}
+
+/* Ensure disabled state overrides hover/focus */
+.control.disabled:hover,.control.disabled:focus{transform:none;background:inherit;border-color:inherit}
+
+/* Disabled + loading combined (permission wait) */
+.control.disabled.loading{pointer-events:none;opacity:.55}
+
+/* Tablet/desktop hover refinement — subtle lift on idle controls */
+@media (min-width:721px) and (hover:hover) and (pointer:fine){
+  .control:not(.disabled):not(.loading):not(.offline):hover{border-color:var(--accent);transform:translateY(-1px)}
+}
+
+/* Reduced motion — disable all animations/transitions */
+@media(prefers-reduced-motion:reduce){
+  .control{transition:none!important}
+  .control.pressed{transform:none}
+  .control.loading::after{animation:none!important}
+  .reduced-motion .control{animation:none!important;transition:none!important}
+}
+
+/* Chat-row states (conversation list) */
+.chat-row.selected{background:rgba(85,216,255,.14);border-color:var(--accent)}
+.chat-row.offline{background:rgba(155,176,200,.06);color:var(--muted)}
+.chat-row.offline .row-avatar{opacity:.5}
+
+/* Message states */
+.message.sent{border-color:#4f83a5}
+.message.delivered{border-color:var(--accent)}
+.message.read{border-color:var(--ok)}
+.message.failed{border-color:var(--danger);background:rgba(255,123,141,.12)}
+.message.sending{opacity:.85;border-color:var(--muted)}
+.message.sending::after{content:"";position:absolute;right:6px;bottom:6px;width:8px;height:8px;border:2px solid var(--muted);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
