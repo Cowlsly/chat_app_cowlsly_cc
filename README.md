@@ -30,6 +30,8 @@ Current demo capabilities:
 
 This is still a **demo shell**, not a production messaging service. It has no real account backend, network message delivery, attachment upload, encryption claim, calling, payment flow, or privileged automation.
 
+**Hourly note (2026-12-02):** Open PR #4 (consolidated testable chat preview) is currently conflicted with root; concrete rebase steps left in the PR comments. Once clean it advances the demo shell significantly.
+
 ## Build locally
 
 ```bash
@@ -55,7 +57,7 @@ Open `index.html` directly for the local demo, or serve the generated `dist/` di
 
 ## Next priorities
 
-1. Integrate the canonical Cowlsly UI assets and messenger-specific animated cog states.
+1. Integrate the canonical Cowlsly UI assets and messenger-specific animated cog states. (still open)
 2. Add a documented backend/session contract without enabling unsafe live functionality prematurely.
 3. Expand automated accessibility, unit, dependency-audit, and security checks.
 4. Add account/device/privacy controls and a real authenticated persistence layer.
