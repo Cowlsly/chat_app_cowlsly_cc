@@ -30,7 +30,7 @@ Current demo capabilities:
 
 This is still a **demo shell**, not a production messaging service. It has no real account backend, network message delivery, attachment upload, encryption claim, calling, payment flow, or privileged automation.
 
-**Hourly note (2026-12-02):** Open PR #4 (consolidated testable chat preview) is currently conflicted with root; concrete rebase steps left in the PR comments. Once clean it advances the demo shell significantly.
+**Hourly note (2026-12-05):** Open PR #4 (consolidated testable chat preview) remains conflicted (dirty) with root. Fresh comment added with concrete rebase/re-apply steps. Previous head validation succeeded; rebase required before merge. Once clean it advances the demo shell significantly.
 
 ## Build locally
 
