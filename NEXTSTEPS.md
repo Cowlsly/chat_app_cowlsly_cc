@@ -1,11 +1,11 @@
 # Cowlsly.cc Messenger: next steps
 
-Updated 2026-12-02 (AWST). Canonical default branch: `root`. This is the runnable queue, not a release certification.
+Updated 2026-12-04 (AWST). Canonical default branch: `root`. This is the runnable queue, not a release certification.
 
 ## Baseline and dependencies
 README describes functional local demo. Open PRs #4–#7 observed. Existing ROADMAP says main, but GitHub default is root; use root. CI on root was failing due to secret-scan shell quoting; fixed in commit 001e586.
 
-## Inspection evidence (2026-11-25 / 2026-11-26 / 2026-11-27 / 2026-11-28 / 2026-12-02)
+## Inspection evidence (2026-11-25 / 2026-11-26 / 2026-11-27 / 2026-11-28 / 2026-12-02 / 2026-12-04)
 - Branch `feat/reusable-ui-components` exists at SHA `d4cf8254f8bf4ff4702e5eb4b9cb4b30056b8751`.
 - `ui.js` helpers integrated into root on 2026-11-27: commits c811370 and d433691. `app.js` now imports showToast, preventDuplicate, openDialog, closeDialog. preventDuplicate wired on composer submit.
 - styles.css interaction states partially advanced: stronger focus-visible and .loading class added 2026-11-28 (commits 40712ec, 98296ce).
@@ -18,6 +18,7 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 - **2026-12-01 forward-target picker (Sitewright):** Forward (→) now opens a picker (forward-picker.js + forward-picker.css, loaded by app.js so index.html/styles.css stay untouched for #4/#6) instead of always sending to the first other chat. It is a modal with a search box (focused on open), a live count, 44px+ chat buttons (arrow/Home/End keys, Enter in search picks the first match), blocked chats shown disabled, an empty state, and Escape/Cancel/backdrop to cancel. Focus returns to the message's Forward button, and renderMessages now keeps focus on the same message action when a delivery re-renders the list. Covered by tests/forward-picker.test.mjs and new cases in tests/message-flow.test.mjs.
 - **2026-12-01 [hidden] bars and Forwarded label (Sitewright):** `.reply-banner{display:flex}` and `.message-search-bar{display:flex}` overrode the `hidden` attribute, so both bars showed on load (390px and up). New message-states.css (linked from index.html right after styles.css, kept out of styles.css for palette PR #6) adds `[hidden]{display:none!important}` and a "Forwarded" label style. Forwarded messages now open with a muted italic "↪ Forwarded" label (icon aria-hidden) instead of an unstyled span in the meta row. Covered by tests/hidden-and-forwarded.test.mjs.
 - **2026-11-28 a11y slice:** aria-current on active conversation rows, descriptive aria-labels on chats and messages, improved focus-visible outlines for rows and action buttons, datetime attributes on times. Contrast testing and full keyboard-path verification still open.
+- **2026-12-04 a11y touch targets:** Increased `.icon-btn` from 40px to 44px and added min 44px to message-actions buttons in styles.css (commit 8a3ddf0). Improves mobile touch accessibility for primary controls. Message-actions on touch already handled in message-states.css.
 
 ## Ordered execution queue
 | ID | Priority | Next action | Acceptance evidence |
@@ -39,6 +40,8 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 
 ## Sources
 Repository README, existing planning documents, open PR metadata, branch inspection of `feat/reusable-ui-components@d4cf8254` performed 2026-11-25, CI fix on 2026-11-26, and integration commits on 2026-11-27. PR #4 review comment added 2026-11-28. Demo react + retry + forward added 2026-11-28. A11y focus/labels advances on root 2026-11-28. No live infrastructure verification or deployment performed.
+
+**2026-12-04 (hourly session):** Increased primary icon button touch targets to 44px in styles.css for better mobile a11y. Commit 8a3ddf0. Advances queue item 02.
 
 **2026-12-02 (hourly session):** Ported staticwebapp.config.json from PR #4 into root, updated build to include it in dist/, and documented. Advances P0 reconciliation without forcing architecture change.
 
