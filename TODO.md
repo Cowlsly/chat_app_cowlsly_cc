@@ -86,3 +86,6 @@ This is the active engineering queue. Copilot should complete one coherent, test
 ## Current execution handoff (2026-11-28)
 
 Integrated `ui.js` helpers into root (commits c811370, d433691). preventDuplicate active on send. Demo react toggle (👍) added in app.js (a3f4d63). Retry and forward demo actions added. Accessibility advances: stronger focus-visible styles, aria-current on active chats, descriptive aria-labels on conversation rows and messages (commits 40712ec, 98296ce). Read [NEXTSTEPS.md](NEXTSTEPS.md) for the ordered queue. Next: remaining interaction CSS states, contrast verification, and full keyboard path testing. GitHub default branch is root. Existing milestones retained; reconcile with CI before claiming further completion.
+
+## Evidence log
+- 2026-12-05 (Australia/Perth ~06:08 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc for rotation (active non-draft PR #4 with validated head but conflicts against root). Added concrete rebase/next-steps comment to PR #4 to unblock the consolidated testable chat preview. No code changes to the app shell, no deployment, no secrets. Primary remaining for this PR: resolve conflicts via rebase, re-validate, then review/merge. Other high-priority across sites: owner OK for control-room PR #9 and production auth, gitgear privacy/checkout draft stack reviews.
