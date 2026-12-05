@@ -2,11 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// app.js touches the DOM at import time, so pull out just the esc() helper and evaluate it.
+// app.js renders text with esc(), which is escapeHtml from state.js (imported as esc).
+import { escapeHtml as esc } from '../state.js';
 const src = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
-const line = src.split('\n').find((l) => l.startsWith('const esc='));
-assert.ok(line, 'app.js must define const esc=');
-const esc = new Function(`${line}; return esc;`)();
+test('app.js renders with escapeHtml from state.js', () => {
+  assert.match(src, /^import\s*\{[^}]*\bescapeHtml as esc\b[^}]*\}\s*from\s*'\.\/state\.js'/m);
+  assert.doesNotMatch(src, /^const esc=/m, 'app.js must not shadow the shared escaper');
+});
 
 // Minimal HTML text decoder: what a browser shows for escaped text inside an element.
 const decode = (html) =>

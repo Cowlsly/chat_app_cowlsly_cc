@@ -14,7 +14,7 @@ test('build output contains every locally referenced script, stylesheet and modu
   execFileSync(process.execPath, ['scripts/build.mjs'], {cwd: root, stdio: 'pipe'});
 
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
-  const queue = [...html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/gi)]
+  const queue = [...html.matchAll(/<(?:script|link|img)\b[^>]*?\b(?:src|href)="([^"]+)"/gi)]
     .map(m => m[1].split(/[?#]/)[0])
     .filter(isLocal);
   assert.ok(queue.length > 0, 'index.html should reference local assets');
