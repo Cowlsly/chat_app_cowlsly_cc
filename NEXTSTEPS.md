@@ -1,11 +1,11 @@
 # Cowlsly.cc Messenger: next steps
 
-Updated 2026-12-04 (AWST). Canonical default branch: `root`. This is the runnable queue, not a release certification.
+Updated 2026-12-05 (AWST). Canonical default branch: `root`. This is the runnable queue, not a release certification.
 
 ## Baseline and dependencies
 README describes functional local demo. Open PRs #4–#7 observed. Existing ROADMAP says main, but GitHub default is root; use root. CI on root was failing due to secret-scan shell quoting; fixed in commit 001e586.
 
-## Inspection evidence (2026-11-25 / 2026-11-26 / 2026-11-27 / 2026-11-28 / 2026-12-02 / 2026-12-04)
+## Inspection evidence (2026-11-25 / 2026-11-26 / 2026-11-27 / 2026-11-28 / 2026-12-02 / 2026-12-04 / 2026-12-05)
 - Branch `feat/reusable-ui-components` exists at SHA `d4cf8254f8bf4ff4702e5eb4b9cb4b30056b8751`.
 - `ui.js` helpers integrated into root on 2026-11-27: commits c811370 and d433691. `app.js` now imports showToast, preventDuplicate, openDialog, closeDialog. preventDuplicate wired on composer submit.
 - styles.css interaction states partially advanced: stronger focus-visible and .loading class added 2026-11-28 (commits 40712ec, 98296ce).
@@ -19,6 +19,7 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 - **2026-12-01 [hidden] bars and Forwarded label (Sitewright):** `.reply-banner{display:flex}` and `.message-search-bar{display:flex}` overrode the `hidden` attribute, so both bars showed on load (390px and up). New message-states.css (linked from index.html right after styles.css, kept out of styles.css for palette PR #6) adds `[hidden]{display:none!important}` and a "Forwarded" label style. Forwarded messages now open with a muted italic "↪ Forwarded" label (icon aria-hidden) instead of an unstyled span in the meta row. Covered by tests/hidden-and-forwarded.test.mjs.
 - **2026-11-28 a11y slice:** aria-current on active conversation rows, descriptive aria-labels on chats and messages, improved focus-visible outlines for rows and action buttons, datetime attributes on times. Contrast testing and full keyboard-path verification still open.
 - **2026-12-04 a11y touch targets:** Increased `.icon-btn` from 40px to 44px and added min 44px to message-actions buttons in styles.css (commit 8a3ddf0). Improves mobile touch accessibility for primary controls. Message-actions on touch already handled in message-states.css.
+- **2026-12-05 PR #4 update attempt:** Tried `update_pull_request_branch` on #4 (expected head 1b3b31f4...). Failed with merge conflict (architecture divergence confirmed). Posted detailed comment with three concrete next-step paths (selective port recommended, full rebase, or explicit architecture decision). Item 06 remains PARTIAL; demo shell on root continues to improve independently.
 
 ## Ordered execution queue
 | ID | Priority | Next action | Acceptance evidence |
@@ -28,7 +29,7 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 | 03 | P1 | Connect pinned canonical cog/assets and sound preferences; add off-screen pause and reduced-motion fallbacks. | Mute/volume and motion tests, no forced audio. |
 | 04 | P1 | Design backend/session, contact privacy and encrypted-message threat model before real messaging. | Cross-user isolation and protocol review; no encryption claims until proven. |
 | 05 | P2 | Reconcile palette PR #6 and naming PR #7 with integrated UI. | Colour inventory and asset references verified. |
-| 06 | P0 | PARTIAL: Resolve PR #4 architecture: selectively ported staticwebapp config + headers into current root. Remaining: full rebase/port of state normalisation/tests or architecture decision. | Security headers present in dist/; demo still persists locally; CI green on updated head. |
+| 06 | P0 | PARTIAL: Resolve PR #4 architecture: selectively ported staticwebapp config + headers into current root. Remaining: full rebase/port of state normalisation/tests or architecture decision. (2026-12-05: update branch failed on conflicts; comment with ordered paths posted.) | Security headers present in dist/; demo still persists locally; CI green on updated head. |
 
 
 ## Execution and evidence rules
@@ -40,6 +41,8 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 
 ## Sources
 Repository README, existing planning documents, open PR metadata, branch inspection of `feat/reusable-ui-components@d4cf8254` performed 2026-11-25, CI fix on 2026-11-26, and integration commits on 2026-11-27. PR #4 review comment added 2026-11-28. Demo react + retry + forward added 2026-11-28. A11y focus/labels advances on root 2026-11-28. No live infrastructure verification or deployment performed.
+
+**2026-12-05 (hourly session):** Confirmed PR #4 still conflicted; posted concrete next-step comment (selective port / full rebase / architecture decision). Updated this file. Advances tracking for item 06.
 
 **2026-12-04 (hourly session):** Increased primary icon button touch targets to 44px in styles.css for better mobile a11y. Commit 8a3ddf0. Advances queue item 02.
 
