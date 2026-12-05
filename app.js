@@ -45,4 +45,14 @@ list.addEventListener('keydown',e=>{
   if(e.key==='Home'){e.preventDefault();rows[0].focus()}
   if(e.key==='End'){e.preventDefault();rows.at(-1).focus()}
 });
+// Keyboard navigation for message list (a11y improvement)
+messages.addEventListener('keydown',e=>{
+  const rows=[...messages.querySelectorAll('.message')];
+  if(!rows.length)return;
+  const idx=rows.findIndex(r=>r===document.activeElement||r.contains(document.activeElement));
+  if(e.key==='ArrowDown'){e.preventDefault();(rows[idx+1]||rows[0]).focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();(rows[idx-1]||rows.at(-1)).focus()}
+  if(e.key==='Home'){e.preventDefault();rows[0].focus()}
+  if(e.key==='End'){e.preventDefault();rows.at(-1).focus()}
+});
 render();
