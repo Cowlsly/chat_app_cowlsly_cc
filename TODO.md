@@ -27,7 +27,7 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - [x] Build conversation list, empty state, search, compose, and new-chat flow.
 - [x] Build a direct-message view with local demo persistence or a clearly documented backend contract.
 - [ ] Make send, retry, reply, react, edit, delete, save, copy, forward, mute, block, and report actions genuinely work within the current scope. (React, retry, and forward demo actions added 2026-11-28 in app.js. Mute/block/report already in chat menu.)
-- [ ] Add timestamps, sent/delivered/read demo states, typing state, drafts, and failed-message recovery.
+- [~] Add timestamps, sent/delivered/read demo states, typing state, drafts, and failed-message recovery. (Timestamps and sent/delivered present. 2026-12-05: added temporary non-persistent typing indicator in header after send/retry, 1.2s duration, no persistence.)
 - [x] Add responsive behaviour for narrow phone, Fold 6 outer screen, Fold 6 inner screen, tablet, and desktop.
 - [ ] Add keyboard navigation, focus order, screen-reader labels, and contrast tests. (Partial progress 2026-11-28: aria-current + descriptive aria-labels on chat rows, message aria-labels, improved focus-visible on rows/actions, datetime on times. Contrast and full keyboard path testing still open.)
 
@@ -83,9 +83,9 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - Never commit secrets, private messages, personal data, or credentials.
 - Do not mark a feature complete when only its visual shell exists.
 
-## Current execution handoff (2026-11-28)
+## Current execution handoff (2026-12-05)
 
-Integrated `ui.js` helpers into root (commits c811370, d433691). preventDuplicate active on send. Demo react toggle (👍) added in app.js (a3f4d63). Retry and forward demo actions added. Accessibility advances: stronger focus-visible styles, aria-current on active chats, descriptive aria-labels on conversation rows and messages (commits 40712ec, 98296ce). Read [NEXTSTEPS.md](NEXTSTEPS.md) for the ordered queue. Next: remaining interaction CSS states, contrast verification, and full keyboard path testing. GitHub default branch is root. Existing milestones retained; reconcile with CI before claiming further completion.
+Typing indicator added as temporary header status after send/retry (1.2s, non-persistent). Advances typing-state slice of the open messenger TODO. Next: remaining interaction CSS states, contrast verification, and full keyboard path testing. GitHub default branch is root. Existing milestones retained; reconcile with CI before claiming further completion.
 
 ## Evidence log
-- 2026-12-05 (Australia/Perth ~06:08 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc for rotation (active non-draft PR #4 with validated head but conflicts against root). Added concrete rebase/next-steps comment to PR #4 to unblock the consolidated testable chat preview. No code changes to the app shell, no deployment, no secrets. Primary remaining for this PR: resolve conflicts via rebase, re-validate, then review/merge. Other high-priority across sites: owner OK for control-room PR #9 and production auth, gitgear privacy/checkout draft stack reviews.
+- 2026-12-05 (Australia/Perth ~09:07 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc for rotation (away from heavily-touched control-room). Implemented temporary typing indicator in active chat header after message send or retry (1.2s duration, no persistence or network). Updated TODO marker for the typing-state item. Commit on root. No deployment, no secrets. Primary remaining: resolve conflicts on open PR #4, expand interaction states, a11y keyboard path. Other high-priority across sites: owner OK for control-room PR #9 and production auth, gitgear privacy/checkout draft stack reviews.
