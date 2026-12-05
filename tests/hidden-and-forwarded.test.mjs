@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { appSource } from './helpers/app-source.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(root, f), 'utf8');
@@ -61,7 +62,7 @@ class El {
   focus() {} close() {} showModal() {} requestSubmit() {}
 }
 function renderChat(messages) {
-  const src = readFileSync(APP, 'utf8').replace(/^import [^\n]*\n/gm, '');
+  const src = appSource(APP);
   const els = new Map(); const $ = (s) => { if (!els.has(s)) els.set(s, new El(s)); return els.get(s); };
   const stored = { active: 'a', chats: [{ id: 'a', name: 'A', type: 'person', status: 'Demo', muted: false, blocked: false, messages }] };
   const storage = new Map([['cowlsly-chat-demo-v1', JSON.stringify(stored)]]);

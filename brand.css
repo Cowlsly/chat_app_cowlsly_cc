@@ -1,0 +1,63 @@
+/* Cowlsly Labs brand layer (branding-cowlsly-labs palette): charcoal #17191F, ruby #C90016,
+   mother of pearl #F4EFE8, emerald #00A86B with an emerald-crystal accent.
+   Loaded after styles.css and message-states.css, and kept in its own file so the older
+   palette draft (PR #6) can still be reconciled into styles.css later without conflicts.
+   Contrast (WCAG): pearl text on charcoal 15.4:1; muted #B9B2A8 on charcoal 8.4:1 (6.8:1 on panels);
+   emerald #00A86B on charcoal 5.7:1; pearl on the send gradient (#00754A to #005C3A) at least 5.0:1;
+   charcoal on emerald 5.7:1; crystal #5FE0AE on charcoal 10.7:1; danger text #FF6B7A on charcoal 6.4:1. */
+:root{
+  --bg:#17191F;--panel:#1E2129;--panel2:#262A33;--line:#3A3F4B;
+  --text:#F4EFE8;--muted:#B9B2A8;
+  --accent:#00A86B;--accent-crystal:#5FE0AE;--accent2:#E8D9C0;
+  --ruby:#C90016;--danger:#FF6B7A;--ok:#5FE0AE;
+}
+html,body{background:radial-gradient(circle at 20% 0%,#1C3A2F 0,#17191F 42%,#0F1014 100%)}
+.app-shell{background:rgba(15,16,20,.72)}
+.sidebar{background:linear-gradient(180deg,rgba(38,42,51,.95),rgba(23,25,31,.95))}
+.conversation{background:linear-gradient(180deg,rgba(23,25,31,.75),rgba(15,16,20,.95))}
+
+/* Cowlsly Labs logo in the sidebar header */
+.brand-row .brand-logo{display:block;flex:none;height:32px;width:auto;max-width:44%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(0,168,107,.28))}
+.brand-row>div:nth-child(2){min-width:0}
+.brand-row>div:nth-child(2) strong,.brand-row>div:nth-child(2) small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Emerald crystal avatars and marks */
+.brand-mark,.avatar{background:radial-gradient(circle at 35% 30%,#2B4A3E,#17191F 75%);box-shadow:0 0 0 1px rgba(0,168,107,.55),0 0 24px rgba(0,168,107,.22)}
+.avatar,.chat-row .row-avatar{color:var(--accent-crystal)}
+.chat-row .row-avatar{background:#1F2A27}
+
+/* Send: deep emerald crystal, pearl text */
+.send-btn{background:linear-gradient(135deg,#00754A,#005C3A);border-color:var(--accent);color:var(--text);box-shadow:inset 0 1px 0 rgba(95,224,174,.35)}
+.icon-btn:hover,.pill-btn:hover,.send-btn:hover{border-color:var(--accent-crystal)}
+.icon-btn:focus-visible,.pill-btn:focus-visible,.send-btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.chat-row:focus-visible{outline-color:rgba(95,224,174,.75)}
+.chat-row:focus-visible{background:rgba(0,168,107,.14)}
+.chat-row{border-bottom-color:rgba(58,63,75,.6)}
+.chat-row:hover,.chat-row.active{background:rgba(0,168,107,.09)}
+
+/* Fields and panels on charcoal */
+.search-wrap input,.message-search-bar input,.dialog-card input,.dialog-card select,.composer textarea{background:#121318}
+.composer{background:rgba(18,19,24,.9)}
+.reply-banner,.dialog-card{background:var(--panel)}
+.message-actions,.toast{background:var(--bg)}
+
+/* Messages: yours sit on emerald-tinted charcoal with an emerald edge */
+.message.mine{background:linear-gradient(135deg,#123D2E,#22262E);border-color:rgba(0,168,107,.6)}
+.message .quoted{color:#E6DFD4}
+.message.sent{border-color:#4A6B5E}
+.message.failed{background:rgba(255,107,122,.12)}
+
+/* Ruby for destructive actions */
+.danger{border-color:var(--ruby);color:var(--text)}
+
+/* message-states.css controls, re-tinted off the old cyan and violet */
+.control.pressed{background:rgba(0,168,107,.12)}
+.control.selected{color:var(--bg)}
+.control.warning{background:rgba(232,217,192,.14)}
+.control.permission-required{background:rgba(232,217,192,.1)}
+.control.offline{background:rgba(185,178,168,.12)}
+.control.disabled{background:rgba(185,178,168,.08);color:rgba(244,239,232,.38);border-color:rgba(58,63,75,.45)}
+.chat-row.selected{background:rgba(0,168,107,.14)}
+.chat-row.offline{background:rgba(185,178,168,.06)}
+
+/* forward-picker.css (injected later by forward-picker.js), hence the extra specificity */
+body .forward-avatar{background:#1F2A27}
