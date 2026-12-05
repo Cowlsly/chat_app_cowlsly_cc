@@ -28,7 +28,7 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 | 02 | P0 | Advance keyboard/focus/screen-reader paths (partial done). Remaining: contrast checks, full tab-order verification, ensure unsupported controls stay clearly labelled. | Browser keyboard navigation and screen-reader spot-check pass; no silent controls. |
 | 03 | P1 | Connect pinned canonical cog/assets and sound preferences; add off-screen pause and reduced-motion fallbacks. | Mute/volume and motion tests, no forced audio. |
 | 04 | P1 | Design backend/session, contact privacy and encrypted-message threat model before real messaging. | Cross-user isolation and protocol review; no encryption claims until proven. |
-| 05 | P2 | Reconcile palette PR #6 and naming PR #7 with integrated UI. | Colour inventory and asset references verified. |
+| 05 | P2 | PARTIAL (2026-12-05 Sitewright): Cowlsly Labs logo + branding-cowlsly-labs palette shipped as brand.css (loaded last; styles.css untouched). Remaining: fold brand.css into styles.css when PR #6 is reconciled or closed (#6 avoids emerald, which the 5 Dec brand rule now requires); naming PR #7. | Colour inventory and asset references verified. |
 | 06 | P0 | PARTIAL: Resolve PR #4 architecture: selectively ported staticwebapp config + headers into current root. Remaining: full rebase/port of state normalisation/tests or architecture decision. (2026-12-05: update branch failed on conflicts; comment with ordered paths posted.) | Security headers present in dist/; demo still persists locally; CI green on updated head. |
 
 
@@ -41,6 +41,8 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 
 ## Sources
 Repository README, existing planning documents, open PR metadata, branch inspection of `feat/reusable-ui-components@d4cf8254` performed 2026-11-25, CI fix on 2026-11-26, and integration commits on 2026-11-27. PR #4 review comment added 2026-11-28. Demo react + retry + forward added 2026-11-28. A11y focus/labels advances on root 2026-11-28. No live infrastructure verification or deployment performed.
+
+**2026-12-05 17:10 AWST (Sitewright):** Root CI had failed since 996fd68: state.js escapeHtml mapped & < > " to themselves (message text went into innerHTML unescaped) and the fake-DOM tests crashed on the stripped state.js import. Fixed escaping, raised the reload truncation (500/200) to the composer's 4000, tests inline state.js (tests/helpers/app-source.mjs). Added the Cowlsly Labs logo (assets/cowlsly-labs-logo.png, recorded in ui_asset_dependencies.json) and brand.css (charcoal/pearl/emerald/ruby), favicon on charcoal. npm test 50/50, lint, build.
 
 **2026-12-05 (hourly session):** Confirmed PR #4 still conflicted; posted concrete next-step comment (selective port / full rebase / architecture decision). Updated this file. Advances tracking for item 06.
 

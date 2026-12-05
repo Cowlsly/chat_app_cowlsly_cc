@@ -36,6 +36,18 @@
       "purpose": "optional interaction feedback with mute and volume controls"
     }
   ],
-  "generated_copies": [],
+  "generated_copies": [
+    {
+      "path": "assets/cowlsly-labs-logo.png",
+      "group": "branding",
+      "source_repository": "Cowlsly-Labs/branding-cowlsly-labs",
+      "source_commit": "0e7841aa67732d661b4d8858eb28cfc570d87961",
+      "source_path": "assets/logos/lockups/Meta_AI_cowsly_horizontal_labs_REAL_transparent_20261114_161027.png",
+      "source_sha256": "817d677cd2db9331069c334794b001cf264a7ede7b6be4dbff2cc4b4a9c4a533",
+      "transform": "Pillow: crop to alpha bbox (alpha > 8) = (7, 20, 1068, 328), resize to height 96 px (331x96) with LANCZOS, save PNG optimize=True",
+      "sha256": "1b7a9d17433c1c8c1ee05d02608038fa169f58e28ee7493848b4d2ab5e024d59",
+      "note": "Brand rule (5 Dec 2026): branding-cowlsly-labs is the source for the Cowlsly Labs logo and palette."
+    }
+  ],
   "notes": "Exact canonical file paths and checksums are added before generated binaries are consumed by production code. No shared master is edited in this repository."
 }

@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cowlsly Chat">
   <title>Cowlsly Chat</title>
-  <rect width="64" height="64" rx="14" fill="#07111f"/>
-  <path d="M32 8 50 24 32 56 14 24Z" fill="#10b981"/>
-  <path d="M32 8 40 24 32 56 24 24Z" fill="#34d399"/>
-  <path d="M14 24h36L32 8Z" fill="#6ee7b7"/>
-  <path d="M24 24 32 8l8 16Z" fill="#d1fae5"/>
-  <path d="M14 24h36" stroke="#064e3b" stroke-width="1.5"/>
+  <rect width="64" height="64" rx="14" fill="#17191F"/>
+  <path d="M32 8 50 24 32 56 14 24Z" fill="#00A86B"/>
+  <path d="M32 8 40 24 32 56 24 24Z" fill="#2FC489"/>
+  <path d="M14 24h36L32 8Z" fill="#5FE0AE"/>
+  <path d="M24 24 32 8l8 16Z" fill="#F4EFE8"/>
+  <path d="M14 24h36" stroke="#00754A" stroke-width="1.5"/>
+  <circle cx="50" cy="12" r="3.5" fill="#C90016"/>
 </svg>
