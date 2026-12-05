@@ -27,10 +27,11 @@ Current demo capabilities:
 - accessible labels, focus states, skip link, and live status regions
 - deterministic static build output in `dist/`
 - Azure Static Web Apps config (`staticwebapp.config.json`) with SPA fallback and baseline security headers (CSP, Referrer-Policy, X-Frame-Options, Permissions-Policy)
+- Cowlsly Labs logo and emerald/charcoal/pearl/ruby brand palette (brand.css)
 
 This is still a **demo shell**, not a production messaging service. It has no real account backend, network message delivery, attachment upload, encryption claim, calling, payment flow, or privileged automation.
 
-**Hourly note (2026-12-05):** Open PR #4 (consolidated testable chat preview) remains conflicted (dirty) with root. Fresh comment added with concrete rebase/re-apply steps. Previous head validation succeeded; rebase required before merge. Once clean it advances the demo shell significantly.
+**Hourly note (2026-12-06):** Merged PR #17 (squash) which restored proper HTML escaping in state.js (critical XSS fix for message text/quotes/names going into innerHTML), raised message length limits to 4000, added Cowlsly Labs logo + brand.css palette, updated tests/lint/build. CI green, Codex review clean. Open PRs #4/#5/#6/#7 remain ( #4 still conflicted).
 
 ## Build locally
 
