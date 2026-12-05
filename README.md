@@ -31,7 +31,7 @@ Current demo capabilities:
 
 This is still a **demo shell**, not a production messaging service. It has no real account backend, network message delivery, attachment upload, encryption claim, calling, payment flow, or privileged automation.
 
-**Hourly note (2026-12-06):** Merged PR #17 (squash) which restored proper HTML escaping in state.js (critical XSS fix for message text/quotes/names going into innerHTML), raised message length limits to 4000, added Cowlsly Labs logo + brand.css palette, updated tests/lint/build. CI green, Codex review clean. Open PRs #4/#5/#6/#7 remain ( #4 still conflicted).
+**Hourly note (2026-12-06):** Added arrow/Home/End keyboard navigation for the conversation list (app.js). Advances a11y. Open PRs #4/#5/#6/#7 remain (#4 still conflicted).
 
 ## Build locally
 
