@@ -2,10 +2,18 @@ import { showToast, setLoading, preventDuplicate, openDialog, closeDialog } from
 import { openForwardPicker } from './forward-picker.js';
 const STORAGE_KEY='cowlsly-chat-demo-v1';
 const seed={active:'marla',sound:false,reducedMotion:false,chats:[{id:'marla',name:'Marla',type:'ai',status:'Online · AI contact',muted:false,blocked:false,messages:[{id:'m1',mine:false,text:'Hi Cowy — this is the Cowlsly Chat demo shell. Nothing here leaves this browser.',at:Date.now()-3600000,state:'read'},{id:'m2',mine:true,text:'Good. Keep it clear and simple.',at:Date.now()-3500000,state:'read'}]},{id:'support',name:'Cowlsly Support',type:'person',status:'Demo contact',muted:false,blocked:false,messages:[{id:'s1',mine:false,text:'Welcome to the messenger preview. Use the controls to test the interaction model.',at:Date.now()-7200000,state:'delivered'}]}]};
+
+function isRecord(v){return Boolean(v)&&typeof v==="object"&&!Array.isArray(v)}
+function cleanText(v,fb,max){if(typeof v!=="string")return fb;const t=v.trim();return t?t.slice(0,max):fb}
+function cleanId(v){if(typeof v!=="string")return "";const t=v.trim();return /^[A-Za-z0-9_-]{1,80}$/.test(t)?t:""}
+function normaliseMessage(m,i){if(!isRecord(m))return null;const text=cleanText(m.text,"",500);if(!text)return null;const id=cleanId(m.id)||`msg-${i+1}`;return{id,mine:Boolean(m.mine),text,at:typeof m.at==="number"&&m.at>0?m.at:Date.now(),state:["sending","sent","delivered","read","failed"].includes(m.state)?m.state:"sent",replyText:cleanText(m.replyText,"",200),reaction:cleanText(m.reaction,"",8),saved:Boolean(m.saved),edited:Boolean(m.edited),forwarded:Boolean(m.forwarded)}}
+function normaliseState(raw){if(!isRecord(raw))return structuredClone(seed);const chats=[];const seen=new Set();(Array.isArray(raw.chats)?raw.chats:[]).slice(0,50).forEach((c,i)=>{if(!isRecord(c))return;let id=cleanId(c.id);if(!id||seen.has(id))id=`chat-${i+1}`;while(seen.has(id))id=`${id}-x`;seen.add(id);const messages=(Array.isArray(c.messages)?c.messages:[]).slice(-500).map((m,mi)=>normaliseMessage(m,mi)).filter(Boolean);chats.push({id,name:cleanText(c.name,`Contact ${i+1}`,60),type:c.type==="ai"?"ai":"person",status:cleanText(c.status,"Demo contact",80),muted:Boolean(c.muted),blocked:Boolean(c.blocked),messages})});if(!chats.length)return structuredClone(seed);const active=cleanId(raw.active)&&chats.some(c=>c.id===raw.active)?raw.active:chats[0].id;return{active,sound:Boolean(raw.sound),reducedMotion:Boolean(raw.reducedMotion),chats}}
+function tidySending(st){for(const c of st.chats||[])for(const m of c.messages||[]){if(m.state==="sending")m.state="sent";if(m.forwarded&&m.replyText&&m.text===`Fwd: ${m.replyText}`){m.text=m.replyText;m.replyText=""}}return st}
+const tidy = tidySending;
 const SEND_MS=550, RETRY_MS=700;
 // A 'sending' message whose delivery timer was lost (page reloaded) becomes 'sent' so Retry is offered. Old forwards stored as "Fwd: x" plus a quote of x are shown once.
-const tidy=st=>{for(const c of st.chats||[])for(const m of c.messages||[]){if(m.state==='sending')m.state='sent';if(m.forwarded&&m.replyText&&m.text===`Fwd: ${m.replyText}`){m.text=m.replyText;m.replyText=''}}return st};
-const load=()=>{try{return tidy({...seed,...JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')})}catch{return structuredClone(seed)}};
+
+const load=()=>{try{return tidy(normaliseState(JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')))}catch{return structuredClone(seed)}};
 let state=load(); let replyTo=null; let editingId=null; let typingTimeout=null;
 const $=s=>document.querySelector(s); const shell=$('.app-shell'); const list=$('#conversation-list'); const messages=$('#messages'); const input=$('#message-input');
 const save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
