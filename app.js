@@ -35,4 +35,14 @@ $('#message-search-input').oninput=renderMessages;
 $('#attach').onclick=()=>showToast('Attachment flow is intentionally disabled in this demo');
 $('#chat-menu').onclick=()=>{const c=active();const d=$('#action-dialog');$('#action-dialog-content').innerHTML=`<h2>${esc(c.name)}</h2><div class="menu-grid"><button class="pill-btn" data-menu="mute">${c.muted?'Unmute':'Mute'}</button><button class="pill-btn" data-menu="block">${c.blocked?'Unblock':'Block'}</button><button class="pill-btn" data-menu="report">Report</button><button class="pill-btn" data-menu="clear">Clear chat</button></div><div class="dialog-actions"><button class="pill-btn" data-menu="close">Close</button></div>`;$('#action-dialog-content').querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>{const a=b.dataset.menu;if(a==='mute')c.muted=!c.muted;if(a==='block')c.blocked=!c.blocked;if(a==='report')showToast('Demo report recorded locally only');if(a==='clear')c.messages=[];save();render();if(a!=='report')d.close()});openDialog('action-dialog')};
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#composer').requestSubmit()}});
+// Keyboard navigation for conversation list (a11y improvement)
+list.addEventListener('keydown',e=>{
+  const rows=[...list.querySelectorAll('.chat-row')];
+  if(!rows.length)return;
+  const idx=rows.findIndex(r=>r===document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();(rows[idx+1]||rows[0]).focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();(rows[idx-1]||rows.at(-1)).focus()}
+  if(e.key==='Home'){e.preventDefault();rows[0].focus()}
+  if(e.key==='End'){e.preventDefault();rows.at(-1).focus()}
+});
 render();
