@@ -35,6 +35,9 @@ export const SEED = Object.freeze({
   ],
 });
 
+// Matches the composer's maxlength in index.html, so a reload never cuts a message (or its quote) short.
+export const MAX_MESSAGE_LENGTH = 4000;
+
 function isRecord(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
@@ -53,7 +56,7 @@ function cleanText(value, fallback, maxLength) {
 
 function normaliseMessage(value) {
   if (!isRecord(value) || typeof value.text !== 'string') return null;
-  const text = value.text.trim().slice(0, 500);
+  const text = value.text.trim().slice(0, MAX_MESSAGE_LENGTH);
   if (!text) return null;
   return {
     id: cleanId(value.id) || `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -61,7 +64,7 @@ function normaliseMessage(value) {
     text,
     at: typeof value.at === 'number' && Number.isFinite(value.at) ? value.at : Date.now(),
     state: ['sending', 'sent', 'delivered', 'read', 'failed'].includes(value.state) ? value.state : 'sent',
-    replyText: cleanText(value.replyText, '', 200),
+    replyText: cleanText(value.replyText, '', MAX_MESSAGE_LENGTH),
     forwarded: Boolean(value.forwarded),
     saved: Boolean(value.saved),
     reaction: cleanText(value.reaction, '', 8),
@@ -115,10 +118,10 @@ export function normaliseState(raw) {
 
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
-    '&': '&',
-    '<': '<',
-    '>': '>',
-    '"': '"',
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
     "'": '&#39;',
   })[char]);
 }

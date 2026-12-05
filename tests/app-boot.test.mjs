@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import vm from 'node:vm';
+import { appSource } from './helpers/app-source.mjs';
 
 const APP = process.env.APP_UNDER_TEST || new URL('../app.js', import.meta.url).pathname;
 
@@ -30,7 +31,7 @@ class El {
 }
 
 function boot(stored) {
-  const src = readFileSync(APP, 'utf8').replace(/^import [^\n]*\n/gm, '');
+  const src = appSource(APP);
   const els = new Map();
   const get = (sel) => { if (!els.has(sel)) els.set(sel, new El(sel)); return els.get(sel); };
   const storage = new Map(stored ? [['cowlsly-chat-demo-v1', JSON.stringify(stored)]] : []);
