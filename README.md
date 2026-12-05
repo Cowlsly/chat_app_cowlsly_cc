@@ -31,7 +31,7 @@ Current demo capabilities:
 
 This is still a **demo shell**, not a production messaging service. It has no real account backend, network message delivery, attachment upload, encryption claim, calling, payment flow, or privileged automation.
 
-**Hourly note (2026-12-06):** Added arrow/Home/End keyboard navigation for the conversation list (app.js). Advances a11y. Open PRs #4/#5/#6/#7 remain (#4 still conflicted).
+**Hourly note (2026-12-06):** Added arrow/Home/End keyboard navigation for both the conversation list and the message list (app.js). Advances a11y. Open PRs #4/#5/#6/#7 remain (#4 still conflicted).
 
 ## Build locally
 
