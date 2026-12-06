@@ -111,3 +111,10 @@ The messenger is not production-ready until the working-control standard, privac
 ## Current execution handoff (2026-11-25)
 
 Read [NEXTSTEPS.md](NEXTSTEPS.md) for the ordered, evidence-gated execution queue, recent open PR references and acceptance tests. GitHub default branch is root, not main. The reported component branch is unverified until inspected. Existing milestones and historical completion evidence above are retained; reconcile them with current code and CI before claiming completion. Update the TODO and NEXTSTEPS together after each work shift.
+
+## Owner requirements reconciliation — 2026-12-06 (AWST)
+
+Pending, not implementation evidence.
+- P0: preserve this messenger preview and reconcile PR #4 with root and existing typing indicator; do not duplicate or discard work. Verify dependency lock, tests and accessible keyboard/touch interaction.
+- P1: plan reusable messaging components and shared identity/session contracts for owner-created CowyMail.com replacement main website: private human/AI-labelled messages, stranger controls, friends, block/report, notifications, privacy and moderation. Validate shared API boundary before migration.
+- P1: adopt approved component-first design tokens and consistent layered buttons; keep current deployment unchanged until reviewed. GitHub-first, no persistent phone clone.
