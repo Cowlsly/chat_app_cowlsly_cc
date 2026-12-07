@@ -1,11 +1,11 @@
 # Cowlsly.cc Messenger: next steps
 
-Updated 2026-12-06 (AWST). Canonical default branch: `root`. This is the runnable queue, not a release certification.
+Updated 2026-12-07 (AWST). Canonical default branch: `root`. This is the runnable queue, not a release certification.
 
 ## Baseline and dependencies
 README describes functional local demo. Open PRs #4–#7 observed. Existing ROADMAP says main, but GitHub default is root; use root. CI on root was failing due to secret-scan shell quoting; fixed in commit 001e586.
 
-## Inspection evidence (2026-11-25 / 2026-11-26 / 2026-11-27 / 2026-11-28 / 2026-12-02 / 2026-12-04 / 2026-12-05 / 2026-12-06)
+## Inspection evidence (2026-11-25 / 2026-11-26 / 2026-11-27 / 2026-11-28 / 2026-12-02 / 2026-12-04 / 2026-12-05 / 2026-12-06 / 2026-12-07)
 - Branch `feat/reusable-ui-components` exists at SHA `d4cf8254f8bf4ff4702e5eb4b9cb4b30056b8751`.
 - `ui.js` helpers integrated into root on 2026-11-27: commits c811370 and d433691. `app.js` now imports showToast, preventDuplicate, openDialog, closeDialog. preventDuplicate wired on composer submit.
 - styles.css interaction states partially advanced: stronger focus-visible and .loading class added 2026-11-28 (commits 40712ec, 98296ce).
@@ -20,13 +20,14 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 - **2026-11-28 a11y slice:** aria-current on active conversation rows, descriptive aria-labels on chats and messages, improved focus-visible outlines for rows and action buttons, datetime attributes on times. Contrast testing and full keyboard-path verification still open.
 - **2026-12-04 a11y touch targets:** Increased `.icon-btn` from 40px to 44px and added min 44px to message-actions buttons in styles.css (commit 8a3ddf0). Improves mobile touch accessibility for primary controls. Message-actions on touch already handled in message-states.css.
 - **2026-12-05 PR #4 update attempt:** Tried `update_pull_request_branch` on #4 (expected head 1b3b31f4...). Failed with merge conflict (architecture divergence confirmed). Posted detailed comment with three concrete next-step paths (selective port recommended, full rebase, or explicit architecture decision). Item 06 remains PARTIAL; demo shell on root continues to improve independently.
-- **2026-12-06 a11y keyboard nav:** Added ArrowUp/Down/Home/End key handlers on the conversation list in app.js so focused chat rows can be navigated without a mouse. Advances queue item 02. Commit 5a06a920.
+- **2026-12-06 a11y keyboard nav:** Added ArrowUp/Down/Home/End key handlers on the conversation list and message list in app.js. Advances queue item 02. Commit 5a06a920.
+- **2026-12-07:** Added source-level regression test `tests/keyboard-nav.test.mjs` locking the two keydown listeners. Further advances P0 item 02 evidence without full browser verification.
 
 ## Ordered execution queue
 | ID | Priority | Next action | Acceptance evidence |
 |---|---|---|---|
 | 01 | P0 | DONE: Integrate `ui.js` helpers into root; wire preventDuplicate on send. | Commits c811370 (ui.js) + d433691 (app.js). Local demo persistence unchanged. CI to confirm. |
-| 02 | P0 | Advance keyboard/focus/screen-reader paths (partial done). Remaining: contrast checks, full tab-order verification, ensure unsupported controls stay clearly labelled. | Browser keyboard navigation and screen-reader spot-check pass; no silent controls. |
+| 02 | P0 | Advance keyboard/focus/screen-reader paths (partial done). Remaining: contrast checks, full tab-order verification, ensure unsupported controls stay clearly labelled. | Browser keyboard navigation and screen-reader spot-check pass; no silent controls. Regression test now covers listener presence. |
 | 03 | P1 | Connect pinned canonical cog/assets and sound preferences; add off-screen pause and reduced-motion fallbacks. | Mute/volume and motion tests, no forced audio. |
 | 04 | P1 | Design backend/session, contact privacy and encrypted-message threat model before real messaging. | Cross-user isolation and protocol review; no encryption claims until proven. |
 | 05 | P2 | PARTIAL (2026-12-05 Sitewright): Cowlsly Labs logo + branding-cowlsly-labs palette shipped as brand.css (loaded last; styles.css untouched). Remaining: fold brand.css into styles.css when PR #6 is reconciled or closed (#6 avoids emerald, which the 5 Dec brand rule now requires); naming PR #7. | Colour inventory and asset references verified. |
@@ -42,6 +43,8 @@ README describes functional local demo. Open PRs #4–#7 observed. Existing ROAD
 
 ## Sources
 Repository README, existing planning documents, open PR metadata, branch inspection of `feat/reusable-ui-components@d4cf8254` performed 2026-11-25, CI fix on 2026-11-26, and integration commits on 2026-11-27. PR #4 review comment added 2026-11-28. Demo react + retry + forward added 2026-11-28. A11y focus/labels advances on root 2026-11-28. No live infrastructure verification or deployment performed.
+
+**2026-12-07 (hourly session):** Added `tests/keyboard-nav.test.mjs` as a source regression for the conversation-list and message-list arrow/Home/End handlers. Advances P0 a11y queue item 02. Branch `a11y/keyboard-nav-regression-2026-12-07`. No PR merges; #4 remains conflicted.
 
 **2026-12-06 (hourly session):** Added keyboard arrow/Home/End navigation for the conversation list in app.js. Advances P0 a11y queue item 02. Updated this file. No PR merges; #4 remains conflicted.
 
