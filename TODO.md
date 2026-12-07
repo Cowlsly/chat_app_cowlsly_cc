@@ -15,7 +15,7 @@ This is the active engineering queue. Copilot should complete one coherent, test
 
 - [x] Import or reference the canonical Cowlsly interaction, sound, and moving-cog standard.
 - [x] Build reusable button, icon-button, switch, tab, chip, menu, modal, toast, and input components. (Partial complete: ui.js helpers for toast/loading/preventDuplicate/openDialog/closeDialog integrated into root 2026-11-27; CSS states to verify.)
-- [ ] Implement real idle, focus, pressed, selected, loading, success, warning, error, permission-required, offline, and disabled states as applicable. (Partial: stronger focus-visible outlines and .loading class added 2026-11-28.)
+- [~] Implement real idle, focus, pressed, selected, loading, success, warning, error, permission-required, offline, and disabled states as applicable. (Partial: stronger focus-visible outlines and .loading class added 2026-11-28. 2026-12-07: added :active pressed scale, disabled opacity/cursor, and utility .success/.warning/.error/.offline classes in styles.css.)
 - [ ] Ensure no visible active control does nothing.
 - [x] Add duplicate-send prevention and clean rollback when actions fail. (preventDuplicate wired on composer submit.)
 - [ ] Add optional UI-sound settings with separate mute/volume controls.
@@ -83,11 +83,12 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - Never commit secrets, private messages, personal data, or credentials.
 - Do not mark a feature complete when only its visual shell exists.
 
-## Current execution handoff (2026-12-06)
+## Current execution handoff (2026-12-07)
 
-Added arrow/Home/End keyboard navigation for both the conversation list and the message list in app.js. Advances P0 a11y keyboard path. Open PR #4 remains conflicted with root. Next: contrast verification, interaction CSS states, or decision on PR #4 rebase. GitHub default branch is root. Existing milestones retained.
+Expanded CSS interaction states in styles.css: active/pressed scale feedback, disabled opacity and cursor, plus .success/.warning/.error/.offline utility classes. Advances P0 interaction system. Open PR #4 remains conflicted with root. Next: wire the new classes into app.js where states change, contrast verification, or decision on PR #4 rebase. GitHub default branch is root. Existing milestones retained.
 
 ## Evidence log
+- 2026-12-07 (Australia/Perth ~12:05 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc (continuing a11y/interaction focus). Added pressed, disabled, success, warning, error, and offline CSS states to styles.css on branch a11y/interaction-states-2026-12-07. Updated TODO/NEXTSTEPS. No merge of PR #4, no deployment, no secrets. Advances demo shell interaction completeness. Primary remaining: wire new classes in JS, full keyboard/contrast testing, PR #4 conflicts.
 - 2026-12-06 (Australia/Perth ~06:09 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc (continuing recent focus on a11y). Added message-list keyboard navigation (ArrowUp/Down, Home/End) mirroring the conversation list. Updated TODO a11y marker. Commit on root. No merge of PR #4, no deployment, no secrets. Advances demo shell accessibility. Primary remaining: full keyboard path testing, contrast, interaction states, PR #4 conflicts.
 - 2026-12-05 (Australia/Perth ~13:08 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc. Ported key safety from open PR #4 (state normalisation, escaping, tidy) into current flat structure as state.js, updated app.js to use it for load, added tests/state-normalise.test.mjs, updated build.mjs. Commits on root: eec645f, 996fd68, d9314da, 95dbf5b. No merge of PR #4 (architecture still diverged), no deployment, no secrets. Advances demo shell robustness. Primary remaining: CI verification, interaction states/a11y, PR #4 full rebase or decision.
 - 2026-12-05 (Australia/Perth ~10:06 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc for rotation (away from control-room and gitgear recent focus). Performed independent review of open non-draft PR #4 (Rebuild the testable chat preview on current root). Confirmed solid Vite shell, local demo persistence with escaping/normalisation, security headers, CI validation (Node 24, tests, build). Added review comment with concrete next steps: commit package-lock.json, rebase/check conflicts with recent root changes (typing indicator), owner review for merge. No code changes to shell, no merge, no deployment, no secrets. Advances PR review priority. Primary remaining: resolve any conflicts on PR #4 and generate lockfile; expand interaction states and a11y.
