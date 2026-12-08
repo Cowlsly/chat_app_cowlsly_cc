@@ -18,7 +18,7 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - [ ] Implement real idle, focus, pressed, selected, loading, success, warning, error, permission-required, offline, and disabled states as applicable. (Partial: stronger focus-visible outlines and .loading class added 2026-11-28.)
 - [ ] Ensure no visible active control does nothing.
 - [x] Add duplicate-send prevention and clean rollback when actions fail. (preventDuplicate wired on composer submit.)
-- [ ] Add optional UI-sound settings with separate mute/volume controls.
+- [x] Add optional UI-sound settings with separate mute/volume controls. (2026-12-09 hourly: volume range + Web Audio sine tones on send/toggle; off by default, volume 0-1 persisted.)
 - [ ] Add messenger-themed cog animations for idle, sending, delivered, syncing, calling, reconnecting, warning, and failure.
 - [ ] Add reduced-motion static fallbacks and pause off-screen animation.
 
@@ -82,6 +82,9 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - Do not claim production readiness without tested privacy, recovery, moderation, secure storage, accessibility, and working control states.
 - Never commit secrets, private messages, personal data, or credentials.
 - Do not mark a feature complete when only its visual shell exists.
+
+## Current execution handoff (2026-12-09)
+Added optional UI sound volume control (range slider 0-1, persisted) and simple Web Audio API tones (sine beeps on send and sound-toggle). Advances P0 interaction/sound slice. Sounds remain off by default. Next: contrast verification or PR #4 decision. GitHub default branch is root. Existing milestones retained.
 
 ## Current execution handoff (2026-12-06)
 

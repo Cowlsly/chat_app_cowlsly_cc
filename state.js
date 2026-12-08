@@ -7,6 +7,7 @@
 export const SEED = Object.freeze({
   active: 'marla',
   sound: false,
+  volume: 0.5,
   reducedMotion: false,
   chats: [
     {
@@ -111,6 +112,7 @@ export function normaliseState(raw) {
   return {
     active,
     sound: Boolean(raw.sound),
+    volume: Math.min(1, Math.max(0, Number(raw.volume) || 0.5)),
     reducedMotion: Boolean(raw.reducedMotion),
     chats,
   };

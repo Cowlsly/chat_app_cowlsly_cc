@@ -1,3 +1,20 @@
+
+// Simple Web Audio beeps for demo UI feedback (off by default, no files loaded)
+let audioCtx;
+function playTone(freq=440, dur=0.12) {
+  if (!state.sound || state.volume <= 0) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = "sine";
+    o.frequency.value = freq;
+    g.gain.value = state.volume * 0.15;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + dur);
+  } catch (e) { /* ignore */ }
+}
 import { showToast, setLoading, preventDuplicate, openDialog, closeDialog } from './ui.js';
 import { openForwardPicker } from './forward-picker.js';
 import { SEED, tidyState, escapeHtml as esc } from './state.js';
@@ -21,13 +38,15 @@ function messageAction(m,act){const c=active();if(act==='reply'){replyTo=m;editi
 function forwardTo(targetId,m){const target=state.chats.find(x=>x.id===targetId);if(!target||target.blocked)return false;const id=crypto.randomUUID();target.messages.push({id,mine:true,text:m.text,at:Date.now(),state:'sending',forwarded:true});save();render();deliverLater(target.id,id,SEND_MS);showToast(`Forwarded to ${target.name}`);return true}
 // After the picker closes, focus returns to the same message's action (the message list was re-rendered), else the composer.
 function focusMessageAction(msgId,act){const el=[...messages.querySelectorAll('.message')].find(x=>x.getAttribute('data-id')===msgId);if(!el){input.focus();return}el.focus();if(act)el.querySelector(`[data-act="${act}"]`)?.focus()}
-$('#composer').addEventListener('submit',e=>{e.preventDefault();const sendBtn = e.submitter || $('#composer button[type="submit"]') || e.target.querySelector('button');preventDuplicate(sendBtn, () => {const c=active();const text=input.value.trim();if(!text||c.blocked)return;if(editingId){const m=c.messages.find(x=>x.id===editingId);if(m){m.text=text;m.edited=true;m.at=Date.now()}editingId=null}else{const id=crypto.randomUUID();c.messages.push({id,mine:true,text,replyText:replyTo?.text||'',at:Date.now(),state:'sending'});deliverLater(c.id,id,SEND_MS);showTyping()}replyTo=null;$('#reply-banner').hidden=true;input.value='';save();render();if(state.sound)navigator.vibrate?.(18)})});
+$('#composer').addEventListener('submit',e=>{e.preventDefault();const sendBtn = e.submitter || $('#composer button[type="submit"]') || e.target.querySelector('button');preventDuplicate(sendBtn, () => {const c=active();const text=input.value.trim();if(!text||c.blocked)return;if(editingId){const m=c.messages.find(x=>x.id===editingId);if(m){m.text=text;m.edited=true;m.at=Date.now()}editingId=null}else{const id=crypto.randomUUID();c.messages.push({id,mine:true,text,replyText:replyTo?.text||'',at:Date.now(),state:'sending'});deliverLater(c.id,id,SEND_MS);showTyping()}replyTo=null;$('#reply-banner').hidden=true;input.value='';save();render();if(state.sound){navigator.vibrate?.(18); playTone(480,0.1)}})});
 $('#cancel-reply').onclick=()=>{replyTo=null;editingId=null;$('#reply-banner').hidden=true;input.value=''};
 $('#search').oninput=e=>renderList(e.target.value);
 $('#back').onclick=()=>shell.classList.remove('chat-open');
 $('#new-chat').onclick=()=>openDialog('new-chat-dialog');
 $('#create-chat').onclick=e=>{e.preventDefault();const name=$('#new-chat-name').value.trim();if(!name)return;const id=crypto.randomUUID();state.chats.unshift({id,name,type:$('#new-chat-type').value,status:$('#new-chat-type').value==='ai'?'AI contact':'New contact',muted:false,blocked:false,messages:[]});state.active=id;save();closeDialog('new-chat-dialog');$('#new-chat-name').value='';render();shell.classList.add('chat-open')};
-$('#sound-toggle').onclick=()=>{state.sound=!state.sound;save();render();showToast(state.sound?'Sounds on':'Sounds off')};
+$('#sound-toggle').onclick=()=>{state.sound=!state.sound;save();render();showToast(state.sound?'Sounds on':'Sounds off'); if(state.sound) playTone(520,0.08)};
+$('#volume').oninput=e=>{state.volume=Number(e.target.value);save();render()};
+$('#volume').value=state.volume;
 $('#motion-toggle').onclick=()=>{state.reducedMotion=!state.reducedMotion;save();render();showToast(state.reducedMotion?'Reduced motion on':'Reduced motion off')};
 $('#search-messages').onclick=()=>{const bar=$('#message-search-bar');bar.hidden=!bar.hidden;if(!bar.hidden)$('#message-search-input').focus()};
 $('#close-message-search').onclick=()=>{$('#message-search-bar').hidden=true;$('#message-search-input').value='';renderMessages()};
