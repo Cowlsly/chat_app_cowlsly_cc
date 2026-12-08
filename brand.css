@@ -29,6 +29,8 @@ html,body{background:radial-gradient(circle at 20% 0%,#1C3A2F 0,#17191F 42%,#0F1
 /* Send: deep emerald crystal, pearl text */
 .send-btn{background:linear-gradient(135deg,#00754A,#005C3A);border-color:var(--accent);color:var(--text);box-shadow:inset 0 1px 0 rgba(95,224,174,.35)}
 .icon-btn:hover,.pill-btn:hover,.send-btn:hover{border-color:var(--accent-crystal)}
+.icon-btn:active,.pill-btn:active,.send-btn:active,.chat-row:active{transform:translateY(1px);filter:brightness(0.92)}
+.icon-btn:disabled,.pill-btn:disabled,.send-btn:disabled{opacity:0.45;cursor:not-allowed;transform:none;filter:none}
 .icon-btn:focus-visible,.pill-btn:focus-visible,.send-btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.chat-row:focus-visible{outline-color:rgba(95,224,174,.75)}
 .chat-row:focus-visible{background:rgba(0,168,107,.14)}
 .chat-row{border-bottom-color:rgba(58,63,75,.6)}
