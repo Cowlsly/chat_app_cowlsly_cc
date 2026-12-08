@@ -19,3 +19,18 @@ Ivory `#F5F1E8` · Light ivory `#FFFCF7` · Marble `#EDE8DF` · Gold `#C9A96E` �
 ## Follow-up
 
 - The app's own `brand.css` still holds local colour definitions; switch its variables to the canonical values (`--cl-*`) in a follow-up that also updates `tests/brand.test.mjs`.
+
+## Logo artwork
+
+The README header uses `brand/logos/full/circle.png` (detailed circle logo) at 180 px wide.
+This repository carries all six real logo files under `brand/logos/`:
+
+- `brand/logos/full/square.png` — detailed logo, square frame, black marble
+- `brand/logos/full/circle.png` — detailed logo, circle frame, black marble
+- `brand/logos/full/ivory-square.png` — detailed logo, square frame, ivory marble
+- `brand/logos/simple/square.png` — single-weight gold line art, square, black marble
+- `brand/logos/simple/circle.png` — single-weight gold line art, circle, black marble
+- `brand/logos/simple/bar.png` — single-weight gold line art, wide bar lockup
+
+The canonical set is `assets/logos/` in `Cowlsly-Labs/branding-cowlsly-labs`, same layout.
+These are the owner's real artwork; the earlier redrawn SVGs were wrong and have been deleted, so do not recreate them.
