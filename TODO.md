@@ -18,7 +18,7 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - [ ] Implement real idle, focus, pressed, selected, loading, success, warning, error, permission-required, offline, and disabled states as applicable. (Partial: stronger focus-visible outlines and .loading class added 2026-11-28.)
 - [ ] Ensure no visible active control does nothing.
 - [x] Add duplicate-send prevention and clean rollback when actions fail. (preventDuplicate wired on composer submit.)
-- [ ] Add optional UI-sound settings with separate mute/volume controls.
+- [~] Add optional UI-sound settings with separate mute/volume controls. (Implemented in non-draft PR #19: Web Audio sine tones, volume range 0-1 clamped, off by default. Independent review added 2026-12-09 recommending merge after local/CI confirmation. Non-blocking polish: unit test for early-return and clamp.)
 - [ ] Add messenger-themed cog animations for idle, sending, delivered, syncing, calling, reconnecting, warning, and failure.
 - [ ] Add reduced-motion static fallbacks and pause off-screen animation.
 
@@ -83,11 +83,12 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - Never commit secrets, private messages, personal data, or credentials.
 - Do not mark a feature complete when only its visual shell exists.
 
-## Current execution handoff (2026-12-06)
+## Current execution handoff (2026-12-09)
 
-Added arrow/Home/End keyboard navigation for both the conversation list and the message list in app.js. Advances P0 a11y keyboard path. Open PR #4 remains conflicted with root. Next: contrast verification, interaction CSS states, or decision on PR #4 rebase. GitHub default branch is root. Existing milestones retained.
+Independent review submitted on non-draft PR #19 (feat: UI sound volume control and Web Audio tones). Implementation matches TODO P0 optional UI-sound settings: volume range + clamp in state, sine tones via Web Audio, off by default, plays on send/toggle. Recommend merge after confirmation of tests. Advances interaction system. Open PR #4 still needs conflict resolution. Next: owner merge decision on #19, then contrast or cog animations. GitHub default branch is root. Existing milestones retained.
 
 ## Evidence log
+- 2026-12-09 (Australia/Perth ~12:06 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc for rotation (away from recent gitgear/slywallet focus). Performed independent review of open non-draft PR #19. Confirmed Web Audio volume controls align with TODO, state normalisation, and demo constraints. Added review comment with non-blocking polish suggestions. Updated TODO marker to [~] and this log. No code changes to shell, no merge, no deployment, no secrets. Advances P0 interaction system. Primary remaining: merge #19 after CI/local green, resolve PR #4 conflicts, expand a11y/contrast.
 - 2026-12-06 (Australia/Perth ~06:09 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc (continuing recent focus on a11y). Added message-list keyboard navigation (ArrowUp/Down, Home/End) mirroring the conversation list. Updated TODO a11y marker. Commit on root. No merge of PR #4, no deployment, no secrets. Advances demo shell accessibility. Primary remaining: full keyboard path testing, contrast, interaction states, PR #4 conflicts.
 - 2026-12-05 (Australia/Perth ~13:08 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc. Ported key safety from open PR #4 (state normalisation, escaping, tidy) into current flat structure as state.js, updated app.js to use it for load, added tests/state-normalise.test.mjs, updated build.mjs. Commits on root: eec645f, 996fd68, d9314da, 95dbf5b. No merge of PR #4 (architecture still diverged), no deployment, no secrets. Advances demo shell robustness. Primary remaining: CI verification, interaction states/a11y, PR #4 full rebase or decision.
 - 2026-12-05 (Australia/Perth ~10:06 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc for rotation (away from control-room and gitgear recent focus). Performed independent review of open non-draft PR #4 (Rebuild the testable chat preview on current root). Confirmed solid Vite shell, local demo persistence with escaping/normalisation, security headers, CI validation (Node 24, tests, build). Added review comment with concrete next steps: commit package-lock.json, rebase/check conflicts with recent root changes (typing indicator), owner review for merge. No code changes to shell, no merge, no deployment, no secrets. Advances PR review priority. Primary remaining: resolve any conflicts on PR #4 and generate lockfile; expand interaction states and a11y.
