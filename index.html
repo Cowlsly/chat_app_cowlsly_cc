@@ -27,6 +27,8 @@
       <nav id="conversation-list" class="conversation-list" aria-label="Conversation list"></nav>
       <footer class="sidebar-foot">
         <button id="sound-toggle" class="pill-btn" type="button" aria-pressed="false">🔈 Sounds</button>
+        <label for="volume" class="sr-only">Volume</label>
+        <input id="volume" type="range" min="0" max="1" step="0.1" value="0.5" aria-label="UI sound volume" style="width:80px;accent-color:var(--accent)">
         <button id="motion-toggle" class="pill-btn" type="button" aria-pressed="false">⚙ Motion</button>
       </footer>
     </aside>

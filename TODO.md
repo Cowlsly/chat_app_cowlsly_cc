@@ -18,7 +18,7 @@ This is the active engineering queue. Copilot should complete one coherent, test
 - [ ] Implement real idle, focus, pressed, selected, loading, success, warning, error, permission-required, offline, and disabled states as applicable. (Partial: stronger focus-visible outlines and .loading class added 2026-11-28.)
 - [ ] Ensure no visible active control does nothing.
 - [x] Add duplicate-send prevention and clean rollback when actions fail. (preventDuplicate wired on composer submit.)
-- [~] Add optional UI-sound settings with separate mute/volume controls. (Implemented in non-draft PR #19: Web Audio sine tones, volume range 0-1 clamped, off by default. Independent review added 2026-12-09 recommending merge after local/CI confirmation. Non-blocking polish: unit test for early-return and clamp.)
+- [~] Add optional UI-sound settings with separate mute/volume controls. (Implemented in non-draft PR #19: Web Audio sine tones, volume range 0-1 clamped and persisted, off by default. Independent review added 2026-12-09 recommending merge after local/CI confirmation. Non-blocking polish: unit test for early-return and clamp.)
 - [ ] Add messenger-themed cog animations for idle, sending, delivered, syncing, calling, reconnecting, warning, and failure.
 - [ ] Add reduced-motion static fallbacks and pause off-screen animation.
 
@@ -85,7 +85,13 @@ This is the active engineering queue. Copilot should complete one coherent, test
 
 ## Current execution handoff (2026-12-09)
 
+Added optional UI sound volume control (range slider 0-1, persisted) and simple Web Audio API tones (sine beeps on send and sound-toggle). Advances P0 interaction/sound slice. Sounds remain off by default. Next: contrast verification or PR #4 decision. GitHub default branch is root. Existing milestones retained.
+
 Independent review submitted on non-draft PR #19 (feat: UI sound volume control and Web Audio tones). Implementation matches TODO P0 optional UI-sound settings: volume range + clamp in state, sine tones via Web Audio, off by default, plays on send/toggle. Recommend merge after confirmation of tests. Advances interaction system. Open PR #4 still needs conflict resolution. Next: owner merge decision on #19, then contrast or cog animations. GitHub default branch is root. Existing milestones retained.
+
+## Current execution handoff (2026-12-06)
+
+Added arrow/Home/End keyboard navigation for both the conversation list and the message list in app.js. Advances P0 a11y keyboard path. Open PR #4 remains conflicted with root. Next: contrast verification, interaction CSS states, or decision on PR #4 rebase. GitHub default branch is root. Existing milestones retained.
 
 ## Evidence log
 - 2026-12-09 (Australia/Perth ~12:06 AWST), automated hourly session: Surveyed website-based repos and selected chat_app_cowlsly_cc for rotation (away from recent gitgear/slywallet focus). Performed independent review of open non-draft PR #19. Confirmed Web Audio volume controls align with TODO, state normalisation, and demo constraints. Added review comment with non-blocking polish suggestions. Updated TODO marker to [~] and this log. No code changes to shell, no merge, no deployment, no secrets. Advances P0 interaction system. Primary remaining: merge #19 after CI/local green, resolve PR #4 conflicts, expand a11y/contrast.
