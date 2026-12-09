@@ -1,0 +1,135 @@
+name: brand-logo-copies
+on: push
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install the real logo copies
+        run: |
+
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/a
+          B=https://raw.githubusercontent.com/Cowlsly/Sovereign_Vault/root/brand/logos
+          curl -fsSL --retry 3 -o /tmp/a/square.png "$B/full/square.png"
+          curl -fsSL --retry 3 -o /tmp/a/circle.png "$B/full/circle.png"
+          curl -fsSL --retry 3 -o /tmp/a/bar.png "$B/simple/bar.png"
+          curl -fsSL --retry 3 -o /tmp/a/ivory-square.png "$B/full/ivory-square.png"
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          cat > /tmp/map.txt <<'MAP'
+          assets/cowlsly-labs-logo.png|bar|auto
+          MAP
+          cat > /tmp/gen.py <<'PY'
+          import base64
+          import io
+          import os
+          import re
+          import sys
+
+          from PIL import Image
+
+          MAP, ART = sys.argv[1], sys.argv[2]
+          DARK = (11, 11, 13)
+          NAMES = {"square": "square.png", "circle": "circle.png", "bar": "bar.png", "ivory": "ivory-square.png"}
+
+
+          def load(variant):
+              im = Image.open(os.path.join(ART, NAMES[variant]))
+              im.load()
+              return im.convert("RGBA")
+
+
+          def guess_size(path, variant):
+              nums = [int(n) for n in re.findall(r"\d+", os.path.basename(path)) if 8 <= int(n) <= 4096]
+              pair = re.search(r"(\d{2,4})x(\d{2,4})", os.path.basename(path))
+              if pair:
+                  return int(pair.group(1)), int(pair.group(2))
+              if variant == "bar":
+                  return (1200, 630) if nums and max(nums) >= 1000 else (1024, 341)
+              if nums:
+                  side = nums[-1]
+                  return side, side
+              return 512, 512
+
+
+          def compose(art, w, h):
+              aw, ah = art.size
+              ratio = w / h
+              if abs(aw / ah - ratio) < 0.02:
+                  return art.resize((w, h), Image.LANCZOS)
+              pad = 0.0 if 0.9 < ratio < 1.1 else 0.03
+              scale = min(w * (1 - pad) / aw, h * (1 - pad) / ah)
+              small = art.resize((max(1, round(aw * scale)), max(1, round(ah * scale))), Image.LANCZOS)
+              base = Image.new("RGBA", (w, h), DARK + (255,) if ratio > 1.4 else (0, 0, 0, 0))
+              base.alpha_composite(small, ((w - small.width) // 2, (h - small.height) // 2))
+              return base
+
+
+          def svg(art, path, w, h):
+              buf = io.BytesIO()
+              art.resize((w, h), Image.LANCZOS).save(buf, "PNG", optimize=True)
+              data = base64.b64encode(buf.getvalue()).decode("ascii")
+              open(path, "w", encoding="utf-8").write(
+                  '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+                  f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Cowlsly Labs">'
+                  f'<title>Cowlsly Labs</title><image width="{w}" height="{h}" '
+                  f'xlink:href="data:image/png;base64,{data}"/></svg>\n'
+              )
+
+
+          def main():
+              cache = {}
+              done, skipped = [], []
+              for row in open(MAP, encoding="utf-8"):
+                  if not row.strip() or row.startswith("#"):
+                      continue
+                  path, variant, mode = [p.strip() for p in row.split("|")]
+                  if variant not in cache:
+                      cache[variant] = load(variant)
+                  art = cache[variant]
+                  if not os.path.exists(path):
+                      skipped.append(path + ": missing")
+                      continue
+                  size = None
+                  try:
+                      with Image.open(path) as cur:
+                          size = cur.size
+                  except Exception:
+                      size = guess_size(path, variant)
+                  try:
+                      if mode == "ico":
+                          art.save(path, "ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+                      elif mode == "svg":
+                          w, h = (256, 256) if variant != "bar" else (512, 171)
+                          svg(art, path, w, h)
+                      else:
+                          im = compose(art, size[0], size[1])
+                          if mode == "jpg":
+                              im.convert("RGB").save(path, "JPEG", quality=92, optimize=True)
+                          else:
+                              im.save(path, "PNG", optimize=True)
+                      done.append((path, os.path.getsize(path)))
+                  except Exception as exc:
+                      skipped.append(f"{path}: {exc}")
+              for path, size in done:
+                  print("written %8d %s" % (size, path))
+              for item in skipped:
+                  print("skipped", item)
+              return 0 if done else 1
+
+
+          raise SystemExit(main())
+          PY
+          python3 /tmp/gen.py /tmp/map.txt /tmp/a
+          git rm -q .github/workflows/brand-logo-copies.yml
+          git add -A
+          git commit -m "brand: replace the old logo copies with the real artwork"
+          if git push; then exit 0; fi
+          git pull --rebase
+          git push
